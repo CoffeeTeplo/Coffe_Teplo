@@ -1,0 +1,2530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кофейня "Тепло" | Уютное место для вкусного кофе</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("EiRLkVBTbFu1mGtY9");
+        })();
+    </script>
+    <style>
+        /* ОПТИМИЗИРОВАННЫЙ CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* УБРАН ФОН САЙТА */
+            background: #f9f5f0; /* Светлый бежевый фон вместо изображения */
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Language Button & Modal */
+        .language-circle-btn {
+            position: fixed; bottom: 30px; right: 30px; z-index: 1000;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            border: 3px solid white; border-radius: 50%; width: 70px; height: 70px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .language-circle-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.4);
+            background: linear-gradient(135deg, #D2691E 0%, #8B4513 100%);
+        }
+        .language-circle-content { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+        .current-language-flag { font-size: 24px; line-height: 1; }
+        .current-language-code { font-size: 12px; font-weight: bold; color: white; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); letter-spacing: 1px; }
+        
+        .language-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 2000; align-items: center; justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .language-modal-content {
+            background: white; padding: 2.5rem; border-radius: 20px; max-width: 500px; width: 90%;
+            text-align: center; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s ease; border: 3px solid #8B4513;
+        }
+        .language-modal-content::before {
+            content: ''; position: absolute; top: -3px; left: -3px; right: -3px; bottom: -3px;
+            background: linear-gradient(45deg, #8B4513, #D2691E, #8B4513); border-radius: 23px;
+            z-index: -1; animation: borderGlow 3s ease-in-out infinite;
+        }
+        .close-language-modal {
+            position: absolute; top: 15px; right: 15px; font-size: 28px; cursor: pointer;
+            color: #8B4513; background: none; border: none; width: 40px; height: 40px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            transition: all 0.3s;
+        }
+        .close-language-modal:hover { background: #f8f8f8; transform: rotate(90deg); }
+        
+        .language-flags { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 2rem; }
+        .language-option {
+            background: linear-gradient(135deg, #f8f8f8, #fff); border: 2px solid #e0e0e0;
+            border-radius: 15px; padding: 20px; cursor: pointer; transition: all 0.3s ease;
+            display: flex; flex-direction: column; align-items: center; gap: 10px;
+        }
+        .language-option:hover {
+            transform: translateY(-5px); border-color: #8B4513;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.15);
+            background: linear-gradient(135deg, #fff, #f9f5f0);
+        }
+        .language-option.active {
+            border-color: #8B4513; background: linear-gradient(135deg, #f9f5f0, #f0e6dc);
+            box-shadow: 0 5px 15px rgba(139, 69, 19, 0.2);
+        }
+        .language-option.active .flag-icon { transform: scale(1.1); }
+        .flag-icon { font-size: 40px; margin-bottom: 5px; transition: transform 0.3s; }
+        
+        /* Header & Navigation */
+        header {
+            /* ШАПКА СОХРАНИЛА ФОН */
+            background: url('https://raw.githubusercontent.com/iugfigogiogj/izobrazenia/main/fon.webp') no-repeat center center;
+            background-size: cover; position: fixed; width: 100%; top: 0; z-index: 1000;
+            padding: 10px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header-content { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0;
+            gap: 15px;
+        }
+        .logo-img {
+            width: 100px; height: 100px; border-radius: 50%; object-fit: cover;
+            border: 3px solid #D2691E; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s ease; cursor: pointer;
+        }
+        .logo-img:hover { transform: scale(1.05); border-color: #8B4513; }
+        
+        /* Header Actions Container */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        /* Header Cart (возле гамбургер-меню) */
+        .header-cart {
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .header-cart-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.4);
+            border: 3px solid white;
+            animation: cartPulse 2s infinite;
+        }
+        .header-cart-icon:hover {
+            background: linear-gradient(135deg, #D2691E, #8B4513);
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.6);
+        }
+        .header-cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            border: 2px solid white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        /* Гамбургер-меню */
+        .hamburger-menu {
+            display: flex; 
+            flex-direction: column; 
+            cursor: pointer; 
+            padding: 10px;
+            z-index: 1001; 
+            background: rgba(255, 255, 255, 0.9); 
+            border-radius: 8px;
+            border: 2px solid #8B4513;
+            transition: all 0.3s ease;
+        }
+        .hamburger-menu:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: scale(1.05);
+        }
+        .hamburger-menu span {
+            width: 30px; height: 3px; background: #8B4513; margin: 4px 0;
+            transition: 0.3s; border-radius: 2px;
+        }
+        .hamburger-menu.active span:nth-child(1) { transform: rotate(-45deg) translate(-5px, 6px); }
+        .hamburger-menu.active span:nth-child(2) { opacity: 0; }
+        .hamburger-menu.active span:nth-child(3) { transform: rotate(45deg) translate(-5px, -6px); }
+        
+        /* Мобильное меню (с таким же фоном как шапка) */
+        .mobile-menu {
+            display: none; position: fixed; bottom: 0; right: 0; width: 100%;
+            height: auto; max-height: 70vh; 
+            background: url('https://raw.githubusercontent.com/iugfigogiogj/izobrazenia/main/fon.webp') no-repeat center center;
+            background-size: cover;
+            z-index: 999; padding: 80px 20px 30px; transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 -5px 30px rgba(0,0,0,0.3); overflow-y: auto; border-radius: 30px 30px 0 0;
+        }
+        .mobile-menu::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(139, 69, 19, 0.85); /* Тёмный полупрозрачный слой поверх фона */
+            z-index: -1; border-radius: 30px 30px 0 0;
+        }
+        .mobile-menu.active { transform: translateY(0); display: block; }
+        .mobile-nav { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem; width: 100%; }
+        .mobile-nav li { width: 100%; }
+        .mobile-nav a {
+            text-decoration: none; color: white; font-weight: 600; font-size: 1.2rem;
+            padding: 1.2rem 1.5rem; display: block; border-radius: 15px; transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.3);
+            text-align: center; backdrop-filter: blur(10px); box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative; overflow: hidden; width: 100%;
+        }
+        .mobile-nav a::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s;
+        }
+        .mobile-nav a:hover::before { left: 100%; }
+        .mobile-nav a:hover {
+            background: rgba(255, 255, 255, 0.25); transform: translateY(-3px);
+            border-color: rgba(255, 255, 255, 0.5); box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+        
+        .menu-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 998; backdrop-filter: blur(5px);
+        }
+        .menu-overlay.active { display: block; animation: fadeIn 0.3s ease; }
+        
+        /* Main Sections */
+        .hero {
+            /* ГЕРОЙ СОХРАНИЛ ФОНОВОЕ ИЗОБРАЖЕНИЕ */
+            background: url('https://raw.githubusercontent.com/iugfigogiogj/izobrazenia/main/kartina.webp') no-repeat center center;
+            background-size: cover; height: 70vh; display: flex; align-items: center;
+            justify-content: center; text-align: center; color: white; margin-top: 120px;
+            position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(139, 69, 19, 0.7); z-index: 1;
+        }
+        .hero-content { position: relative; z-index: 2; padding: 2rem; max-width: 800px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        
+        .about-section, .contact-section { 
+            background: rgba(255, 255, 255, 0.95); /* Более плотный белый фон */
+            padding: 4rem 0; 
+            backdrop-filter: none; /* Убран размытие */
+        }
+        .menu-section { 
+            background: rgba(248, 248, 248, 0.95); /* Более плотный серый фон */
+            padding: 4rem 0; 
+            backdrop-filter: none; /* Убран размытие */
+        }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 3rem; color: #8B4513; }
+        
+        .features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+        .feature {
+            text-align: center; padding: 2rem 1rem; border-radius: 10px;
+            background: #f8f9fa; transition: transform 0.3s; border: 1px solid #e9ecef;
+        }
+        .feature:hover { transform: translateY(-5px); }
+        .feature-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+        
+        .special-offers-banner {
+            background: linear-gradient(45deg, #8B4513, #D2691E); color: white;
+            padding: 1rem; border-radius: 10px; margin-bottom: 2rem;
+            display: flex; justify-content: space-around; flex-wrap: wrap; gap: 1rem;
+        }
+        .offer-item { display: flex; align-items: center; gap: 0.5rem; font-weight: 500; }
+        
+        /* Поиск товаров */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+            position: relative;
+        }
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem 1rem 3.5rem;
+            font-size: 1.1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            background: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #8B4513;
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.15);
+        }
+        .search-input::placeholder {
+            color: #999;
+            transition: color 0.3s;
+        }
+        .search-input:focus::placeholder {
+            color: #bbb;
+        }
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #8B4513;
+            font-size: 1.3rem;
+            pointer-events: none;
+            transition: color 0.3s;
+        }
+        .search-input:focus + .search-icon {
+            color: #D2691E;
+        }
+        .clear-search {
+            position: absolute;
+            right: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+            display: none;
+            transition: color 0.3s;
+        }
+        .clear-search:hover {
+            color: #e74c3c;
+        }
+        
+        /* Результаты поиска */
+        .search-results-info {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #666;
+            font-size: 1rem;
+        }
+        .search-results-count {
+            font-weight: bold;
+            color: #8B4513;
+        }
+        .no-results-message {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+        .no-results-message h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #8B4513;
+        }
+        .no-results-message p {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Category Buttons */
+        .category-buttons {
+            display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .category-btn, .dessert-sub-btn {
+            padding: 0.8rem 1.5rem; border: 2px solid #8B4513; background: white;
+            color: #8B4513; border-radius: 25px; cursor: pointer; transition: all 0.3s;
+            font-weight: 500;
+        }
+        .category-btn.active, .category-btn:hover,
+        .dessert-sub-btn.active, .dessert-sub-btn:hover {
+            background: #8B4513; color: white;
+        }
+        .dessert-subcategories {
+            display: flex; justify-content: center; gap: 0.8rem; margin: 1rem 0 2rem 0;
+            flex-wrap: wrap; opacity: 0; max-height: 0; overflow: hidden; transition: all 0.3s ease;
+        }
+        .dessert-subcategories.visible { opacity: 1; max-height: 200px; }
+        
+        .menu-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .menu-item {
+            background: white; border-radius: 15px; padding: 1.5rem; text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s;
+            cursor: pointer; position: relative; overflow: hidden; border: 1px solid #e9ecef;
+        }
+        .menu-item:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+        .menu-item-image {
+            width: 100%; height: 200px; background: linear-gradient(45deg, #8B4513, #D2691E);
+            border-radius: 10px; margin-bottom: 1rem; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 1.5rem; font-weight: bold;
+            position: relative; overflow: hidden;
+        }
+        .menu-item-image::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(139, 69, 19, 0.8), rgba(210, 105, 30, 0.8));
+            z-index: 1;
+        }
+        .menu-item-image span { position: relative; z-index: 2; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        
+        .item-price { font-size: 1.5rem; font-weight: bold; color: #8B4513; margin: 1rem 0; }
+        .original-price { text-decoration: line-through; color: #999; font-size: 1rem; margin-right: 0.5rem; }
+        .discount-price { color: #e74c3c; font-weight: bold; }
+        
+        .add-to-cart {
+            background: #8B4513; color: white; border: none; padding: 0.8rem 1.5rem;
+            border-radius: 25px; cursor: pointer; font-weight: 500; transition: background 0.3s;
+            width: 100%;
+        }
+        .add-to-cart:hover { background: #D2691E; }
+        .add-to-cart:disabled { background: #bdc3c7; cursor: not-allowed; }
+        
+        /* Badges */
+        .sold-out-badge, .discount-badge-item, .hot-badge {
+            position: absolute; top: 20px; right: -30px; background: #e74c3c; color: white;
+            padding: 0.5rem 3rem; transform: rotate(45deg); font-weight: bold;
+            font-size: 0.9rem; box-shadow: 0 2px 10px rgba(0,0,0,0.3); z-index: 10;
+        }
+        .discount-badge-item { 
+            background: linear-gradient(45deg, #e74c3c, #c0392b); 
+            top: 15px; left: -10px; transform: none; border-radius: 20px; padding: 0.5rem 1.5rem;
+        }
+        .hot-badge {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24); 
+            top: 15px; left: -10px; transform: none; border-radius: 20px; padding: 0.5rem 1.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-info {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+            max-width: 1200px; margin: 0 auto;
+        }
+        .contact-details { display: flex; flex-direction: column; gap: 2rem; }
+        .contact-item, .telegram-contact-item {
+            display: flex; align-items: center; gap: 1rem; padding: 1.5rem;
+            background: #f8f9fa; border-radius: 10px; transition: transform 0.3s;
+            border: 1px solid #e9ecef;
+        }
+        .contact-item:hover, .telegram-contact-item:hover { transform: translateX(10px); }
+        .telegram-contact-item:hover { background: #e6f7ff; border-color: #0088cc; }
+        .contact-icon { font-size: 2rem; color: #8B4513; }
+        .phone-number {
+            font-size: 1.5rem; font-weight: bold; color: #8B4513;
+            text-decoration: none; display: block; margin-top: 0.5rem;
+        }
+        .phone-number:hover { color: #D2691E; }
+        
+        .telegram-icon {
+            width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+            background: white; border: 2px solid #0088cc;
+        }
+        .telegram-icon img { width: 24px; height: 24px; object-fit: contain; }
+        .telegram-link {
+            color: #0088cc; text-decoration: none; font-weight: 600;
+            font-size: 1.1rem; transition: color 0.3s;
+        }
+        .telegram-link:hover { color: #005580; text-decoration: underline; }
+        
+        .map-container {
+            background: #f8f9fa; padding: 1.5rem; border-radius: 10px;
+            border: 1px solid #e9ecef; min-height: 350px;
+        }
+        .map-iframe { width: 100%; height: 300px; border-radius: 8px; border: none; }
+        
+        /* Footer */
+        footer {
+            background: rgba(44, 62, 80, 0.95); color: white; text-align: center;
+            padding: 2rem 0; backdrop-filter: none; /* Убран размытие */
+        }
+        .footer-note { margin-top: 1rem; color: #bdc3c7; font-style: italic; }
+        
+        /* Modal Windows */
+        .checkout-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 2000; align-items: center;
+            justify-content: center; padding: 20px;
+        }
+        .checkout-modal-content {
+            background: white; padding: 2rem; border-radius: 15px;
+            max-width: 500px; width: 100%; max-height: 90vh; overflow-y: auto;
+        }
+        .close-checkout {
+            float: right; font-size: 1.5rem; cursor: pointer;
+            color: #333; background: none; border: none;
+        }
+        
+        /* Forms */
+        .checkout-form { margin-top: 1rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label {
+            display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 0.8rem 1rem; border: 2px solid #e0e0e0;
+            border-radius: 8px; font-size: 1rem; transition: all 0.3s ease; background: white;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #8B4513; outline: none; box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+        }
+        .required-field::after { content: " *"; color: #e74c3c; }
+        
+        .phone-input-wrapper { position: relative; }
+        .phone-input-wrapper::before {
+            content: '+7'; position: absolute; left: 12px; top: 50%;
+            transform: translateY(-50%); color: #666; font-weight: 500; z-index: 2;
+        }
+        #new-phone { padding-left: 40px; }
+        
+        .payment-options { display: flex; gap: 1rem; margin: 1rem 0; }
+        .payment-option { flex: 1; text-align: center; }
+        .payment-option input[type="radio"] { display: none; }
+        .payment-option label {
+            display: block; padding: 1rem; border: 2px solid #e0e0e0;
+            border-radius: 8px; cursor: pointer; transition: all 0.3s ease;
+        }
+        .payment-option input[type="radio"]:checked + label {
+            border-color: #8B4513; background-color: #f9f5f0;
+        }
+        
+        .submit-order-btn {
+            background: #8B4513; color: white; border: none; padding: 1rem 2rem;
+            border-radius: 25px; cursor: pointer; font-weight: 500; transition: background 0.3s;
+            width: 100%; font-size: 1.1rem; margin-top: 1rem;
+        }
+        .submit-order-btn:hover { background: #D2691E; }
+        .submit-order-btn:disabled { background: #bdc3c7; cursor: not-allowed; }
+        
+        .success-message {
+            background: #e8f5e8; border: 2px solid #27ae60; border-radius: 10px;
+            padding: 2rem; text-align: center; margin: 2rem 0;
+        }
+        
+        /* Cart Items */
+        .cart-items {
+            max-height: 300px; overflow-y: auto; margin: 1rem 0;
+            border: 1px solid #e0e0e0; border-radius: 8px; padding: 1rem;
+        }
+        .cart-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0.8rem 0; border-bottom: 1px solid #f0f0f0;
+        }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-info { flex: 1; }
+        .cart-item-name { font-weight: 600; color: #333; }
+        .cart-item-price { color: #8B4513; font-weight: 500; }
+        
+        .cart-item-quantity { display: flex; align-items: center; gap: 0.5rem; }
+        .cart-quantity-btn, .cart-remove-btn {
+            background: #8B4513; color: white; border: none; width: 25px; height: 25px;
+            border-radius: 50%; cursor: pointer; display: flex; align-items: center;
+            justify-content: center; font-size: 0.8rem;
+        }
+        .cart-quantity-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .cart-remove-btn { background: #e74c3c; margin-left: 0.5rem; }
+        .cart-quantity-display { font-weight: bold; min-width: 30px; text-align: center; }
+        
+        .cart-total {
+            font-size: 1.3rem; font-weight: bold; text-align: right; margin-top: 1rem;
+            padding-top: 1rem; border-top: 2px solid #e0e0e0; color: #8B4513;
+        }
+        
+        /* Telegram Instructions */
+        .telegram-instruction {
+            background: #f0f8ff; border: 1px solid #cce5ff; border-radius: 8px;
+            padding: 12px; margin-top: 8px; font-size: 0.85rem; color: #0066cc;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes borderGlow { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes cartPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .contact-info { grid-template-columns: 1fr; gap: 2rem; }
+            .hero { margin-top: 120px; height: 50vh; }
+            .menu-grid, .features { grid-template-columns: 1fr; }
+            .payment-options { flex-direction: column; }
+            .checkout-modal-content { padding: 1rem; margin: 1rem; }
+            
+            .language-circle-btn { width: 60px; height: 60px; bottom: 20px; right: 20px; }
+            .current-language-flag { font-size: 20px; }
+            .current-language-code { font-size: 10px; }
+            
+            .language-modal-content { padding: 1.5rem; }
+            .language-flags { grid-template-columns: 1fr; }
+            .language-option { padding: 15px; }
+            .flag-icon { font-size: 32px; }
+            
+            .logo-img { width: 80px; height: 80px; }
+            .header-cart-icon { width: 55px; height: 55px; font-size: 1.3rem; }
+            .header-cart-count { width: 24px; height: 24px; font-size: 0.8rem; }
+            .hamburger-menu { padding: 8px; }
+            .hamburger-menu span { width: 25px; height: 2px; }
+            .header-actions { gap: 10px; }
+            
+            .search-input { font-size: 1rem; padding: 0.9rem 1.3rem 0.9rem 3rem; }
+            .search-icon { left: 1rem; font-size: 1.1rem; }
+            .clear-search { right: 1rem; font-size: 1.3rem; }
+        }
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.5rem; }
+            .section-title { font-size: 2rem; }
+            .language-circle-btn { width: 55px; height: 55px; bottom: 15px; right: 15px; }
+            .logo-img { width: 70px; height: 70px; }
+            .header-cart-icon { width: 50px; height: 50px; font-size: 1.2rem; }
+            .header-cart-count { width: 22px; height: 22px; font-size: 0.75rem; }
+            .hamburger-menu { padding: 6px; }
+            .hamburger-menu span { width: 22px; height: 2px; }
+            .header-actions { gap: 8px; }
+            
+            .search-input { font-size: 0.95rem; padding: 0.8rem 1.2rem 0.8rem 2.8rem; }
+            .search-icon { left: 0.9rem; font-size: 1rem; }
+            .clear-search { right: 0.9rem; font-size: 1.2rem; }
+            .category-btn, .dessert-sub-btn { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Elements -->
+    <div class="language-circle-btn" onclick="openLanguageModal()">
+        <div class="language-circle-content">
+            <span class="current-language-flag" id="current-flag">🇷🇺</span>
+            <span class="current-language-code" id="current-code">RU</span>
+        </div>
+    </div>
+    
+    <div class="language-modal" id="language-modal">
+        <div class="language-modal-content">
+            <button class="close-language-modal" onclick="closeLanguageModal()">&times;</button>
+            <h2 data-translate="chooseLanguage">Выберите язык</h2>
+            <p class="language-modal-description" data-translate="languageDescription">
+                Выберите предпочитаемый язык для просмотра сайта. Все тексты будут автоматически переведены.
+            </p>
+            
+            <div class="language-flags">
+                <div class="language-option active" onclick="selectLanguage('ru')">
+                    <div class="flag-icon">🇷🇺</div>
+                    <div class="language-name" data-translate="russian">Русский</div>
+                    <div class="language-native">Russian</div>
+                </div>
+                <div class="language-option" onclick="selectLanguage('en')">
+                    <div class="flag-icon">🇺🇸</div>
+                    <div class="language-name" data-translate="english">English</div>
+                    <div class="language-native">English</div>
+                </div>
+                <div class="language-option" onclick="selectLanguage('ko')">
+                    <div class="flag-icon">🇰🇷</div>
+                    <div class="language-name" data-translate="korean">한국어</div>
+                    <div class="language-native">Korean</div>
+                </div>
+                <div class="language-option" onclick="selectLanguage('zh')">
+                    <div class="flag-icon">🇨🇳</div>
+                    <div class="language-name" data-translate="chinese">中文</div>
+                    <div class="language-native">Chinese</div>
+                </div>
+            </div>
+            
+            <div class="current-language-display">
+                <span data-translate="currentLanguage">Текущий язык:</span> <strong id="current-language-text">Русский</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="https://raw.githubusercontent.com/iugfigogiogj/izobrazenia/main/logo.webp" 
+                         alt="Логотип кофейни Тепло" 
+                         class="logo-img"
+                         onclick="smoothScroll('.hero')">
+                </div>
+                <div class="header-actions">
+                    <!-- Корзина теперь здесь -->
+                    <div class="header-cart" onclick="openNewCheckout()">
+                        <div class="header-cart-icon">
+                            🛒 <span class="header-cart-count" id="header-cart-count">0</span>
+                        </div>
+                    </div>
+                    <!-- Гамбургер-меню -->
+                    <div class="hamburger-menu" onclick="toggleMobileMenu()">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (теперь без корзины) -->
+    <div class="menu-overlay" id="menu-overlay" onclick="toggleMobileMenu()"></div>
+    <div class="mobile-menu" id="mobile-menu">
+        <ul class="mobile-nav">
+            <li><a href="#menu" onclick="closeMobileMenuAndScroll('#menu')" data-translate="menu">Меню</a></li>
+            <li><a href="#about" onclick="closeMobileMenuAndScroll('#about')" data-translate="about">О нас</a></li>
+            <li><a href="#contact" onclick="closeMobileMenuAndScroll('#contact')" data-translate="contacts">Контакты</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 data-translate="welcome">Добро пожаловать в кофейню "Тепло"</h1>
+            <p data-translate="slogan">Место, где каждый глоток наполнен уютом и заботой</p>
+            <div class="special-offer" id="discount-banner" style="display: none;">
+                <span class="discount-badge" data-translate="discountBadge">СКИДКА 20%</span>
+                <p data-translate="discountText">На весь кофе с 8:00 до 11:00</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="aboutTitle">О нашей кофейне</h2>
+            <div class="about-content">
+                <p data-translate="aboutText">Мы создаем уютную атмосферу, где каждый может насладиться вкусным кофе, свежей выпечкой и приятной компанией. Наши бариста готовят каждый напиток с любовью и вниманием к деталям.</p>
+                <div class="features">
+                    <div class="feature">
+                        <span class="feature-icon">☕</span>
+                        <h3 data-translate="feature1Title">Свежий кофе</h3>
+                        <p data-translate="feature1Text">Обжариваем зерна каждую неделю</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🏠</span>
+                        <h3 data-translate="feature2Title">Уютная атмосфера</h3>
+                        <p data-translate="feature2Text">Идеальное место для работы и встреч</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">⏱️</span>
+                        <h3 data-translate="feature3Title">Быстрое приготовление</h3>
+                        <p data-translate="feature3Text">Ваш заказ будет готов за 15-20 минут</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="menuTitle">Наше меню</h2>
+            
+            <div class="special-offers-banner">
+                <div class="offer-item"><span class="offer-icon">🔥</span><span data-translate="offer1">Хит сезона: Раф-кокос со скидкой 15%</span></div>
+                <div class="offer-item"><span class="offer-icon">🕒</span><span data-translate="offer2">С 8:00 до 11:00 - скидка 20% на весь кофе</span></div>
+            </div>
+            
+            <!-- Поиск товаров -->
+            <div class="search-container">
+                <div class="search-wrapper">
+                    <input type="text" 
+                           class="search-input" 
+                           id="menu-search" 
+                           placeholder="Поиск напитков и десертов..." 
+                           data-placeholder-ru="Поиск напитков и десертов..."
+                           data-placeholder-en="Search drinks and desserts..."
+                           data-placeholder-ko="음료와 디저트 검색..."
+                           data-placeholder-zh="搜索饮品和甜点...">
+                    <span class="search-icon">🔍</span>
+                    <button class="clear-search" id="clear-search" onclick="clearSearch()" title="Очистить поиск">&times;</button>
+                </div>
+                <div class="search-results-info" id="search-results-info" style="display: none;">
+                    <span data-translate="searchResults">Найдено товаров:</span> 
+                    <span class="search-results-count" id="search-results-count">0</span>
+                    <button onclick="clearSearch()" style="margin-left: 10px; background: none; border: none; color: #8B4513; text-decoration: underline; cursor: pointer; font-size: 0.9rem;" data-translate="clearSearch">Очистить поиск</button>
+                </div>
+            </div>
+            
+            <div class="category-buttons">
+                <button class="category-btn active" onclick="filterCategory('all')" data-translate="all">Все</button>
+                <button class="category-btn" onclick="filterCategory('classic')" data-translate="classic">Классика</button>
+                <button class="category-btn" onclick="filterCategory('author_tea')" data-translate="authorTea">Авторский чай</button>
+                <button class="category-btn" onclick="filterCategory('author_coffee')" data-translate="authorCoffee">Авторский кофе</button>
+                <button class="category-btn" onclick="filterCategory('cold')" data-translate="cold">Холодные напитки</button>
+                <button class="category-btn" onclick="filterCategory('non_coffee')" data-translate="nonCoffee">Не кофе</button>
+                <button class="category-btn" onclick="filterCategory('pastries')" data-translate="pastries">Выпечка</button>
+                <button class="category-btn" onclick="filterCategory('desserts')" data-translate="desserts">Десерты</button>
+                <button class="category-btn" onclick="filterCategory('additions')" data-translate="additions">Дополнительно</button>
+            </div>
+
+            <div class="dessert-subcategories" id="dessert-subcategories">
+                <button class="dessert-sub-btn active" onclick="filterDessertSubcategory('all')" data-translate="dessertSubAll">Все десерты</button>
+                <button class="dessert-sub-btn" onclick="filterDessertSubcategory('rings')" data-translate="dessertSubRings">Кольца заварные</button>
+                <button class="dessert-sub-btn" onclick="filterDessertSubcategory('cookies')" data-translate="dessertSubCookies">Печенье</button>
+                <button class="dessert-sub-btn" onclick="filterDessertSubcategory('cakes')" data-translate="dessertSubCakes">Торты и пирожные</button>
+                <button class="dessert-sub-btn" onclick="filterDessertSubcategory('other')" data-translate="dessertSubOther">Другие десерты</button>
+            </div>
+
+            <div class="menu-grid" id="menu-grid"></div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title" data-translate="contactsTitle">Контакты</h2>
+            <div class="contact-info">
+                <div class="contact-left">
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-icon">📞</span>
+                            <div><p data-translate="phoneLabel">Телефон для заказов:</p><a href="tel:+79991234567" class="phone-number">+7 (999) 123-45-67</a></div>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">🕒</span>
+                            <div><p data-translate="hoursLabel">Время работы:</p><p data-translate="hours">ежедневно с 8:00 до 22:00</p></div>
+                        </div>
+                        <div class="telegram-contact-item">
+                            <div class="telegram-icon"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDF4Lr3NRDvhJNRSflesAEAItI7Ljzk15BnQ&s" alt="Telegram"></div>
+                            <div><p data-translate="telegramLabel">Наш Telegram-канал:</p><a href="https://t.me/cafeTeplo" target="_blank" class="telegram-link" data-translate="telegramLink">@cafeTeplo</a><p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;" data-translate="telegramDescription">Следите за акциями и новостями</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-right">
+                    <div class="map-container">
+                        <h3 class="map-title" data-translate="mapTitle">Мы на карте</h3>
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2912.585594248974!2d132.3518766!3d43.1132231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5fb3c3777c774617%3A0x1a59d92a91ea5c77!2z0JrQvtGE0LXQudC90Y8gItCi0LXQv9C70L4i!5e0!3m2!1sru!2sru!4v1765870714498!5m2!1sru!2sru" class="map-iframe" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <p style="margin-top: 10px; font-size: 0.9rem; color: #666; text-align: center;">г. Большой Камень, ул. Центральная, 15</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p data-translate="copyright">&copy; 2025 Кофейня "Тепло". Все права защищены.</p>
+            <p class="footer-note" data-translate="loveNote">С любовью к кофе и нашим гостям ❤️</p>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div class="checkout-modal" id="new-checkout-modal">
+        <div class="checkout-modal-content">
+            <button class="close-checkout" onclick="closeNewCheckout()">&times;</button>
+            <h2 data-translate="checkoutTitle">Оформление заказа</h2>
+            <div class="cart-items" id="checkout-cart-items"></div>
+            <div class="cart-total" id="checkout-total"><span data-translate="total">Итого:</span> 0 руб.</div>
+            
+            <form id="new-checkout-form" class="checkout-form">
+                <div class="form-group">
+                    <label for="new-fullname" class="required-field" data-translate="fullName">ФИО</label>
+                    <input type="text" id="new-fullname" name="fullname" required placeholder="Иванов Иван Иванович" autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="new-phone" class="required-field" data-translate="phone">Телефон</label>
+                    <div class="phone-input-wrapper"><input type="tel" id="new-phone" name="phone" required placeholder="999 999-99-99" pattern="[0-9\s\-]+" minlength="10" maxlength="15" autocomplete="off"></div>
+                    <small style="color: #666; font-size: 0.8rem;" data-translate="phoneHint">Введите 10 цифр номера без +7</small>
+                </div>
+                <div class="form-group">
+                    <label for="new-email" data-translate="email">Email <span style="color: #666; font-weight: normal;">(необязательно)</span></label>
+                    <input type="email" id="new-email" name="email" placeholder="example@mail.ru" autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="new-telegram">Telegram <span style="color: #666; font-weight: normal;">(необязательно)</span></label>
+                    <input type="text" id="new-telegram" name="telegram" placeholder="@username (например, @ivanov)" autocomplete="off" pattern="^@[A-Za-z][A-Za-z0-9_]{4,31}$" title="Telegram username должен начинаться с @ и содержать 5-32 символа">
+                    <div id="telegram-instruction" class="telegram-instruction" style="display: none;">
+                        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px;">
+                            <span style="font-size: 1.2rem;">💡</span>
+                            <div><strong style="color: #004085;">Как найти свой username в Telegram:</strong>
+                                <ol><li>Откройте приложение Telegram</li><li>Нажмите на три линии в левом верхнем углу</li><li>Выберите <strong>"Настройки"</strong></li><li>Нажмите <strong>"Изменить профиль"</strong></li><li>В поле <strong>"Имя пользователя"</strong> установите ваш @username</li><li>Если поле пустое - придумайте и сохраните его</li></ol>
+                                <div style="background: white; padding: 8px; border-radius: 5px; margin-top: 8px; border: 1px solid #ddd;">
+                                    <strong>Примеры:</strong> @ivanov, @masha25, @petya_kot, @anna_smith
+                                    <p style="margin: 5px 0 0 0; font-size: 0.8rem; color: #666;">Указав username, вы получите уведомление о заказе в Telegram!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="toggleTelegramInstruction()" style="background: none; border: none; color: #0066cc; cursor: pointer; font-size: 0.85rem; padding: 5px 0; margin-top: 5px; text-decoration: underline;">Где найти свой username?</button>
+                </div>
+                <div class="form-group">
+                    <label class="required-field" data-translate="paymentMethod">Способ оплаты</label>
+                    <div class="payment-options">
+                        <div class="payment-option"><input type="radio" id="new-cash" name="payment" value="cash" required><label for="new-cash" data-translate="cash">💵 Наличные</label></div>
+                        <div class="payment-option"><input type="radio" id="new-card" name="payment" value="card" required><label for="new-card" data-translate="card">💳 Карта</label></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="new-comments" data-translate="comments">Комментарий к заказу</label>
+                    <textarea id="new-comments" name="comments" rows="3" placeholder="Например: позвонить за 15 минут до готовности..." data-placeholder-ru="Например: позвонить за 15 минут до готовности..." data-placeholder-en="For example: call 15 minutes before ready..." data-placeholder-ko="예: 준비되기 15분 전에 전화주세요..." data-placeholder-zh="例如：在准备完成前15分钟打电话..."></textarea>
+                </div>
+                <button type="submit" class="submit-order-btn" id="new-submit-btn" data-translate="confirmOrder">Подтвердить заказ</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="checkout-modal" id="new-success-modal">
+        <div class="checkout-modal-content">
+            <div class="success-message">
+                <h3 data-translate="successTitle">✅ Заказ успешно оформлен!</h3>
+                <div id="new-success-details"></div>
+                <p data-translate="successMessage1">Мы свяжемся с вами в течение 15 минут для подтверждения заказа.</p>
+                <p data-translate="successMessage2">Спасибо за ваш заказ! ❤️</p>
+                <button class="submit-order-btn" onclick="closeNewSuccess()" style="margin-top: 1rem;" data-translate="understood">Понятно</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ОПТИМИЗИРОВАННЫЙ JAVASCRIPT
+        const CONFIG = {
+            TELEGRAM_BOT_TOKEN: '8238522343:AAGF4x8rraTfcin37haPtAmTF1xjzbgJkoU',
+            TELEGRAM_CHAT_ID: '5140724559'
+        };
+        
+        class CoffeeShopApp {
+            constructor() {
+                this.menuItems = [];
+                this.cart = [];
+                this.currentCategory = 'all';
+                this.currentLanguage = 'ru';
+                this.currentDessertSubcategory = 'all';
+                this.isDessertSubcategoriesVisible = false;
+                this.searchQuery = '';
+                this.searchMode = false;
+                this.translations = this.createTranslations();
+                this.init();
+            }
+            
+            createTranslations() {
+                return {
+                    ru: this.createRussianTranslations(),
+                    en: this.createEnglishTranslations(),
+                    ko: this.createKoreanTranslations(),
+                    zh: this.createChineseTranslations()
+                };
+            }
+            
+            createRussianTranslations() {
+                const base = {
+                    chooseLanguage: 'Выберите язык',
+                    languageDescription: 'Выберите предпочитаемый язык для просмотра сайта. Все тексты будут автоматически переведены.',
+                    russian: 'Русский', english: 'English', korean: '한국어', chinese: '中文',
+                    currentLanguage: 'Текущий язык:', title: 'Кофейня "Тепло"', menu: 'Меню',
+                    about: 'О нас', contacts: 'Контакты', welcome: 'Добро пожаловать в кофейню "Тепло"',
+                    slogan: 'Место, где каждый глоток наполнен уютом и заботой', discountBadge: 'СКИДКА 20%',
+                    discountText: 'На весь кофе с 8:00 до 11:00', aboutTitle: 'О нашей кофейне',
+                    aboutText: 'Мы создаем уютную атмосферу, где каждый может насладиться вкусным кофе, свежей выпечкой и приятной компанией. Наши бариста готовят каждый напиток с любовью и вниманием к деталям.',
+                    feature1Title: 'Свежий кофе', feature1Text: 'Обжариваем зерна каждую неделю',
+                    feature2Title: 'Уютная атмосфера', feature2Text: 'Идеальное место для работы и встреч',
+                    feature3Title: 'Быстрое приготовление', feature3Text: 'Ваш заказ будет готов за 15-20 минут',
+                    menuTitle: 'Наше меню', offer1: 'Хит сезона: Раф-кокос со скидкой 15%',
+                    offer2: 'С 8:00 до 11:00 - скидка 20% на весь кофе', all: 'Все', classic: 'Классика',
+                    authorTea: 'Авторский чай', authorCoffee: 'Авторский кофе', cold: 'Холодные напитки',
+                    nonCoffee: 'Не кофе', pastries: 'Выпечка', desserts: 'Десерты', additions: 'Дополнительно',
+                    dessertSubAll: 'Все десерты', dessertSubRings: 'Кольца заварные',
+                    dessertSubCookies: 'Печенье', dessertSubCakes: 'Торты и пирожные',
+                    dessertSubOther: 'Другие десерты', addToCart: 'Добавить в корзину',
+                    soldOut: 'Продано', contactsTitle: 'Контакты', mapTitle: 'Мы на карте',
+                    phoneLabel: 'Телефон для заказов:', hoursLabel: 'Время работы:',
+                    hours: 'ежедневно с 8:00 до 22:00', telegramLabel: 'Наш Telegram-канал:',
+                    telegramLink: '@cafeTeplo', telegramDescription: 'Следите за акциями и новостями',
+                    copyright: '© 2025 Кофейня "Тепло". Все права защищены.',
+                    loveNote: 'С любовью к кофе и нашим гостям ❤️', checkoutTitle: 'Оформление заказа',
+                    total: 'Итого:', fullName: 'ФИО', phone: 'Телефон', phoneHint: 'Введите 10 цифр номера без +7',
+                    email: 'Email', paymentMethod: 'Способ оплаты', cash: '💵 Наличные',
+                    card: '💳 Карта', comments: 'Комментарий к заказу', confirmOrder: 'Подтвердить заказ',
+                    successTitle: '✅ Заказ успешно оформлен!',
+                    successMessage1: 'Мы свяжемся с вами в течение 15 минут для подтверждения заказа.',
+                    successMessage2: 'Спасибо за ваш заказ! ❤️', understood: 'Понятно',
+                    searchResults: 'Найдено товаров:', clearSearch: 'Очистить поиск',
+                    noSearchResults: 'По вашему запросу ничего не найдено',
+                    searchSuggestions: 'Попробуйте изменить запрос или посмотрите другие категории',
+                    searchingFor: 'Ищем:'
+                };
+                
+                const productTranslations = {
+                    "Лунго": "Лунго", "Эспрессо": "Эспрессо", "Американо 200 мл": "Американо 200 мл",
+                    "Американо 300 мл": "Американо 300 мл", "Капучино 300 мл": "Капучино 300 мл",
+                    "Капучино 200 мл": "Капучино 200 мл", "Латте 300 мл": "Латте 300 мл",
+                    "Латте 200 мл": "Латте 200 мл", "Моккачино": "Моккачино", "Флет уайт": "Флет уайт",
+                    "Раф кокосовый": "Раф кокосовый", "Раф ванильный": "Раф ванильный",
+                    "Раф мятный": "Раф мятный", "Раф ореховый": "Раф ореховый",
+                    "Чай-латте с пряностями": "Чай-латте с пряностями", "Малина-имбирь": "Малина-имбирь",
+                    "Имбирный": "Имбирный", "Облепиха-апельсин": "Облепиха-апельсин",
+                    "Шишковый": "Шишковый", "Брусничный пунш": "Брусничный пунш",
+                    "Матча с медом и манго": "Матча с медом и манго", "Черный чай 200 мл": "Черный чай 200 мл",
+                    "Черный чай 300 мл": "Черный чай 300 мл", "Зеленый чай 300 мл": "Зеленый чай 300 мл",
+                    "Зеленый чай 200 мл": "Зеленый чай 200 мл", "Апельсиновый мокаччино": "Апельсиновый мокаччино",
+                    "Имбирно-пряничный латте": "Имбирно-пряничный латте",
+                    "Раф банан-соленая карамель": "Раф банан-соленая карамель", "Медовый раф": "Медовый раф",
+                    "Кедровый латте": "Кедровый латте", "Бамбл": "Бамбл", "Глясе": "Глясе",
+                    "Айс-латте": "Айс-латте", "Айс-матча": "Айс-матча",
+                    "Айс-какао с вишней": "Айс-какао с вишней", "Лимонад": "Лимонад",
+                    "Горячий шоколад": "Горячий шоколад", "Какао": "Какао",
+                    "Банановый какао": "Банановый какао", "Матча-латте": "Матча-латте",
+                    "Круассан шоколадный": "Круассан шоколадный", "Круассан манго": "Круассан манго",
+                    "Круассан сливочный": "Круассан сливочный", "Круассан черничный": "Круассан черничный",
+                    "Круассан фисташковый": "Круассан фисташковый", "Круассан дубайский": "Круассан дубайский",
+                    "Круассан клубника со сливками": "Круассан клубника со сливками",
+                    "Круассан сникерс": "Круассан сникерс", "Круассан лимонный": "Круассан лимонный",
+                    "Сытный круассан": "Сытный круассан", "Сытный ролл": "Сытный ролл",
+                    "Кольцо заварное": "Кольцо заварное",
+                    "Кольцо заварное абрикосовый крем": "Кольцо заварное абрикосовый крем",
+                    "Кольцо заварное персиковый крем": "Кольцо заварное персиковый крем",
+                    "Кольцо заварное малиновый крем": "Кольцо заварное малиновый крем",
+                    "Печенье Кукис малина": "Печенье Кукис малина",
+                    "Печенье Кукис карамель": "Печенье Кукис карамель",
+                    "Печенье Кукис шоколад": "Печенье Кукис шоколад",
+                    "Печенье Кукис мокко": "Печенье Кукис мокко",
+                    "Печенье Кукис малиновое маршмеллоу": "Печенье Кукис малиновое маршмеллоу",
+                    "Вупи-Пай": "Вупи-Пай", "Медовик": "Медовик", "Заварной торт": "Заварной торт",
+                    "Бакский чизкейк": "Бакский чизкейк", "Торт Прага": "Торт Прага",
+                    "Пирожное картошка": "Пирожное картошка", "Мотти": "Мотти",
+                    "Карамельная девочка": "Карамельная девочка", "Молочная девочка": "Молочная девочка",
+                    "Апельсиново-маковый кекс": "Апельсиново-маковый кекс", "Канеле": "Канеле",
+                    "Сироп/мед": "Сироп/мед", "Альтернативное молоко": "Альтернативное молоко",
+                    "Маршмеллоу": "Маршмеллоу"
+                };
+                
+                return {...base, ...productTranslations};
+            }
+            
+            createEnglishTranslations() {
+                const base = {
+                    chooseLanguage: 'Choose Language',
+                    languageDescription: 'Select your preferred language to view the site. All texts will be automatically translated.',
+                    russian: 'Russian', english: 'English', korean: '한국어', chinese: '中文',
+                    currentLanguage: 'Current language:', title: 'Coffee House "Warmth"',
+                    menu: 'Menu', about: 'About Us', contacts: 'Contacts',
+                    welcome: 'Welcome to Coffee House "Warmth"',
+                    slogan: 'A place where every sip is filled with coziness and care',
+                    discountBadge: '20% DISCOUNT', discountText: 'On all coffee from 8:00 to 11:00',
+                    aboutTitle: 'About Our Coffee House',
+                    aboutText: 'We create a cozy atmosphere where everyone can enjoy delicious coffee, fresh pastries, and pleasant company. Our baristas prepare each drink with love and attention to detail.',
+                    feature1Title: 'Fresh Coffee', feature1Text: 'We roast beans every week',
+                    feature2Title: 'Cozy Atmosphere', feature2Text: 'Perfect place for work and meetings',
+                    feature3Title: 'Fast Preparation', feature3Text: 'Your order will be ready in 15-20 minutes',
+                    menuTitle: 'Our Menu', offer1: 'Season\'s hit: Coconut Raf with 15% discount',
+                    offer2: 'From 8:00 to 11:00 - 20% discount on all coffee', all: 'All',
+                    classic: 'Classic', authorTea: 'Author Tea', authorCoffee: 'Author Coffee',
+                    cold: 'Cold Drinks', nonCoffee: 'Non-Coffee', pastries: 'Pastries',
+                    desserts: 'Desserts', additions: 'Additions', dessertSubAll: 'All desserts',
+                    dessertSubRings: 'Choux Rings', dessertSubCookies: 'Cookies',
+                    dessertSubCakes: 'Cakes and Pastries', dessertSubOther: 'Other Desserts',
+                    addToCart: 'Add to Cart', soldOut: 'Sold Out', contactsTitle: 'Contacts',
+                    mapTitle: 'We on the map', phoneLabel: 'Order phone:',
+                    hoursLabel: 'Working hours:', hours: 'daily from 8:00 to 22:00',
+                    telegramLabel: 'Our Telegram channel:', telegramLink: '@cafeTeplo',
+                    telegramDescription: 'Follow for promotions and news',
+                    copyright: '© 2025 Coffee House "Warmth". All rights reserved.',
+                    loveNote: 'With love for coffee and our guests ❤️', checkoutTitle: 'Checkout',
+                    total: 'Total:', fullName: 'Full Name', phone: 'Phone',
+                    phoneHint: 'Enter 10 digits without +7', email: 'Email',
+                    paymentMethod: 'Payment Method', cash: '💵 Cash', card: '💳 Card',
+                    comments: 'Order Comments', confirmOrder: 'Confirm Order',
+                    successTitle: '✅ Order Successfully Placed!',
+                    successMessage1: 'We will contact you within 15 minutes to confirm your order.',
+                    successMessage2: 'Thank you for your order! ❤️', understood: 'Got it',
+                    searchResults: 'Found items:', clearSearch: 'Clear search',
+                    noSearchResults: 'No results found for your query',
+                    searchSuggestions: 'Try changing your query or browse other categories',
+                    searchingFor: 'Searching for:'
+                };
+                
+                const productTranslations = {
+                    "Лунго": "Lungo", "Эспрессо": "Espresso",
+                    "Американо 200 мл": "Americano 200 ml", "Американо 300 мл": "Americano 300 ml",
+                    "Капучино 300 мл": "Cappuccino 300 ml", "Капучино 200 мл": "Cappuccino 200 ml",
+                    "Латте 300 мл": "Latte 300 ml", "Латте 200 мл": "Latte 200 ml",
+                    "Моккачино": "Mochaccino", "Флет уайт": "Flat White",
+                    "Раф кокосовый": "Coconut Raf", "Раф ванильный": "Vanilla Raf",
+                    "Раф мятный": "Mint Raf", "Раф ореховый": "Nut Raf",
+                    "Чай-латте с пряностями": "Spiced Tea Latte",
+                    "Малина-имбирь": "Raspberry-Ginger", "Имбирный": "Ginger",
+                    "Облепиха-апельсин": "Sea Buckthorn-Orange", "Шишковый": "Pine Cone",
+                    "Брусничный пунш": "Lingonberry Punch",
+                    "Матча с медом и манго": "Matcha with Honey and Mango",
+                    "Черный чай 200 мл": "Black Tea 200 ml", "Черный чай 300 мл": "Black Tea 300 ml",
+                    "Зеленый чай 300 мл": "Green Tea 300 ml", "Зеленый чай 200 мл": "Green Tea 200 ml",
+                    "Апельсиновый мокаччино": "Orange Mochaccino",
+                    "Имбирно-пряничный латте": "Gingerbread Latte",
+                    "Раф банан-соленая карамель": "Banana-Salted Caramel Raf",
+                    "Медовый раф": "Honey Raf", "Кедровый латте": "Pine Nut Latte",
+                    "Бамбл": "Bumble", "Глясе": "Glacé", "Айс-латте": "Iced Latte",
+                    "Айс-матча": "Iced Matcha", "Айс-какао с вишней": "Iced Cocoa with Cherry",
+                    "Лимонад": "Lemonade", "Горячий шоколад": "Hot Chocolate", "Какао": "Cocoa",
+                    "Банановый какао": "Banana Cocoa", "Матча-латте": "Matcha Latte",
+                    "Круассан шоколадный": "Chocolate Croissant", "Круассан манго": "Mango Croissant",
+                    "Круассан сливочный": "Cream Croissant", "Круассан черничный": "Blueberry Croissant",
+                    "Круассан фисташковый": "Pistachio Croissant", "Круассан дубайский": "Dubai Croissant",
+                    "Круассан клубника со сливками": "Strawberry & Cream Croissant",
+                    "Круассан сникерс": "Snickers Croissant", "Круассан лимонный": "Lemon Croissant",
+                    "Сытный круассан": "Hearty Croissant", "Сытный ролл": "Hearty Roll",
+                    "Кольцо заварное": "Choux Ring",
+                    "Кольцо заварное абрикосовый крем": "Choux Ring with Apricot Cream",
+                    "Кольцо заварное персиковый крем": "Choux Ring with Peach Cream",
+                    "Кольцо заварное малиновый крем": "Choux Ring with Raspberry Cream",
+                    "Печенье Кукис малина": "Raspberry Cookie",
+                    "Печенье Кукис карамель": "Caramel Cookie",
+                    "Печенье Кукис шоколад": "Chocolate Cookie",
+                    "Печенье Кукис мокко": "Mocha Cookie",
+                    "Печенье Кукис малиновое маршмеллоу": "Raspberry Marshmallow Cookie",
+                    "Вупи-Пай": "Whoopie Pie", "Медовик": "Honey Cake",
+                    "Заварной торт": "Choux Pastry Cake", "Бакский чизкейк": "Basque Cheesecake",
+                    "Торт Прага": "Prague Cake", "Пирожное картошка": "Potato Cake",
+                    "Мотти": "Mochi", "Карамельная девочка": "Caramel Girl",
+                    "Молочная девочка": "Milk Girl", "Апельсиново-маковый кекс": "Orange-Poppy Seed Muffin",
+                    "Канеле": "Canelé", "Сироп/мед": "Syrup/Honey",
+                    "Альтернативное молоко": "Alternative Milk", "Маршмеллоу": "Marshmallow"
+                };
+                
+                return {...base, ...productTranslations};
+            }
+            
+            createKoreanTranslations() {
+                const base = {
+                    chooseLanguage: '언어 선택',
+                    languageDescription: '사이트를 보려는 선호 언어를 선택하세요. 모든 텍스트가 자동으로 번역됩니다.',
+                    russian: '러시아어', english: '영어', korean: '한국어', chinese: '중국어',
+                    currentLanguage: '현재 언어:', title: '커피하우스 "따뜻함"', menu: '메뉴',
+                    about: '회사 소개', contacts: '연락처',
+                    welcome: '커피하우스 "따뜻함"에 오신 것을 환영합니다',
+                    slogan: '모든 한 모금이 포근함과 관심으로 가득한 곳', discountBadge: '20% 할인',
+                    discountText: '오전 8시부터 11시까지 모든 커피', aboutTitle: '커피하우스 소개',
+                    aboutText: '맛있는 커피, 신선한 페이스트리, 즐거운 분위기를 누릴 수 있는 아늑한 공간을 만듭니다. 우리의 바리스타는 각 음료를 사랑과 세심한 주의로 준비합니다.',
+                    feature1Title: '신선한 커피', feature1Text: '매주 원두를 볶습니다',
+                    feature2Title: '아늑한 분위기', feature2Text: '업무와 모임을 위한 완벽한 장소',
+                    feature3Title: '빠른 준비', feature3Text: '주문이 15-20분 내에 준비됩니다',
+                    menuTitle: '메뉴', offer1: '시즌 히트: 코코넛 라프 15% 할인',
+                    offer2: '오전 8시부터 11시까지 모든 커피 20% 할인', all: '전체',
+                    classic: '클래식', authorTea: '오리지널 차', authorCoffee: '오리지널 커피',
+                    cold: '차가운 음료', nonCoffee: '커피 아님', pastries: '베이커리',
+                    desserts: '디저트', additions: '추가', dessertSubAll: '모든 디저트',
+                    dessertSubRings: '슈 링', dessertSubCookies: '쿠키',
+                    dessertSubCakes: '케이크와 페이스트리', dessertSubOther: '기타 디저트',
+                    addToCart: '장바구니에 추가', soldOut: '품절', contactsTitle: '연락처',
+                    mapTitle: '지도에서 찾아보기', phoneLabel: '주문 전화:',
+                    hoursLabel: '영업 시간:', hours: '매일 오전 8시부터 오후 10시까지',
+                    telegramLabel: '텔레그램 채널:', telegramLink: '@cafeTeplo',
+                    telegramDescription: '프로모션과 소식을 팔로우하세요',
+                    copyright: '© 2025 커피하우스 "따뜻함". 모든 권리 보유.',
+                    loveNote: '커피와 손님을 사랑합니다 ❤️', checkoutTitle: '주문하기',
+                    total: '총액:', fullName: '성명', phone: '전화번호',
+                    phoneHint: '+7 없이 10자리 숫자를 입력하세요', email: '이메일',
+                    paymentMethod: '결제 방법', cash: '💵 현금', card: '💳 카드',
+                    comments: '주문 코멘트', confirmOrder: '주문 확인',
+                    successTitle: '✅ 주문이 성공적으로 접수되었습니다!',
+                    successMessage1: '15분 내로 주문 확인을 위해 연락드리겠습니다.',
+                    successMessage2: '주문해 주셔서 감사합니다! ❤️', understood: '확인',
+                    searchResults: '검색 결과:', clearSearch: '검색 지우기',
+                    noSearchResults: '검색 결과가 없습니다',
+                    searchSuggestions: '검색어를 변경하거나 다른 카테고리를 둘러보세요',
+                    searchingFor: '검색 중:'
+                };
+                
+                const productTranslations = {
+                    "Лунго": "룽고", "Эспрессо": "에스프레소",
+                    "Американо 200 мл": "아메리카노 200ml", "Американо 300 мл": "아메리카노 300ml",
+                    "Капучино 300 мл": "카푸치노 300ml", "Капучино 200 мл": "카푸치노 200ml",
+                    "Латте 300 мл": "라떼 300ml", "Латте 200 мл": "라떼 200ml",
+                    "Моккачино": "모카치노", "Флет уайт": "플랫 화이트",
+                    "Раф кокосовый": "코코넛 라프", "Раф ванильный": "바닐라 라프",
+                    "Раф мятный": "민트 라프", "Раф ореховый": "너트 라프",
+                    "Чай-латте с пряностями": "스파이스 차 라떼", "Малина-имбирь": "라즈베리-생강",
+                    "Имбирный": "생강", "Облепиха-апельсин": "시버덤-오렌지", "Шишковый": "솔방울",
+                    "Брусничный пунш": "링곤베리 펀치", "Матча с медом и манго": "말차 꿀 망고",
+                    "Черный чай 200 мл": "홍차 200ml", "Черный чай 300 мл": "홍차 300ml",
+                    "Зеленый чай 300 мл": "녹차 300ml", "Зеленый чай 200 мл": "녹차 200ml",
+                    "Апельсиновый мокаччино": "오렌지 모카치노", "Имбирно-пряничный латте": "진저브레드 라떼",
+                    "Раф банан-соленая карамель": "바나나-소금 카라멜 라프", "Медовый раф": "허니 라프",
+                    "Кедровый латте": "잣 라떼", "Бамбл": "범블", "Глясе": "글라세",
+                    "Айс-латте": "아이스 라떼", "Айс-матча": "아이스 말차",
+                    "Айс-какао с вишней": "아이스 코코아 체리", "Лимонад": "레모네이드",
+                    "Горячий шоколад": "핫 초콜릿", "Какао": "코코아", "Банановый какао": "바나나 코코아",
+                    "Матча-латте": "말차 라떼", "Круассан шоколадный": "초콜릿 크로와상",
+                    "Круассан манго": "망고 크로와상", "Круассан сливочный": "크림 크로와상",
+                    "Круассан черничный": "블루베리 크로와상", "Круассан фисташковый": "피스타치오 크로와상",
+                    "Круассан дубайский": "두바이 크로와상", "Круассан клубника со сливками": "딸기 크림 크로와상",
+                    "Круассан сникерс": "스니커즈 크로와상", "Круассан лимонный": "레몬 크로와상",
+                    "Сытный круассан": "하티 크로와상", "Сытный ролл": "하티 롤",
+                    "Кольцо заварное": "슈 링", "Кольцо заварное абрикосовый крем": "살구 크림 슈 링",
+                    "Кольцо заварное персиковый крем": "복숭아 크림 슈 링",
+                    "Кольцо заварное малиновый крем": "라즈베리 크림 슈 링",
+                    "Печенье Кукис малина": "라즈베리 쿠키", "Печенье Кукис карамель": "카라멜 쿠키",
+                    "Печенье Кукис шоколад": "초콜릿 쿠키", "Печенье Кукис мокко": "모카 쿠키",
+                    "Печенье Кукис малиновое маршмеллоу": "라즈베리 마시멜로 쿠키",
+                    "Вупи-Пай": "후피 파이", "Медовик": "허니 케이크", "Заварной торт": "슈 케이크",
+                    "Бакский чизкейк": "바스크 치즈케이크", "Торт Прага": "프라하 케이크",
+                    "Пирожное картошка": "포테이토 케이크", "Мот티": "모찌",
+                    "Карамельная девочка": "카라멜 걸", "Молочная девочка": "밀크 걸",
+                    "Апельсиново-маковый кекс": "오렌지 양귀비씨 머핀", "Канеле": "카넬레",
+                    "Сироп/ме드": "시럽/꿀", "Альтернативное молоко": "대체 우유", "Маршмеллоу": "마시멜로"
+                };
+                
+                return {...base, ...productTranslations};
+            }
+            
+            createChineseTranslations() {
+                const base = {
+                    chooseLanguage: '选择语言',
+                    languageDescription: '选择您喜欢的语言来浏览网站。所有文本将自动翻译。',
+                    russian: '俄语', english: '英语', korean: '韩语', chinese: '中文',
+                    currentLanguage: '当前语言:', title: '咖啡厅 "温暖"', menu: '菜单',
+                    about: '关于我们', contacts: '联系方式',
+                    welcome: '欢迎来到咖啡厅 "温暖"', slogan: '每一口都充满温馨和关怀的地方',
+                    discountBadge: '20% 折扣', discountText: '上午8:00至11:00所有咖啡',
+                    aboutTitle: '关于我们的咖啡厅',
+                    aboutText: '我们营造温馨的氛围，让每个人都能享受美味的咖啡、新鲜的糕点和愉快的陪伴。我们的咖啡师用爱和细致的关注制作每一杯饮品。',
+                    feature1Title: '新鲜咖啡', feature1Text: '每周烘焙咖啡豆',
+                    feature2Title: '温馨氛围', feature2Text: '工作和会面的理想场所',
+                    feature3Title: '快速制作', feature3Text: '您的订单将在15-20分钟内准备好',
+                    menuTitle: '我们的菜单', offer1: '季节热门：椰子拉夫咖啡15%折扣',
+                    offer2: '上午8:00至11:00 - 所有咖啡20%折扣', all: '全部',
+                    classic: '经典', authorTea: '特色茶', authorCoffee: '特色咖啡',
+                    cold: '冷饮', nonCoffee: '非咖啡', pastries: '糕点', desserts: '甜点',
+                    additions: '附加', dessertSubAll: '所有甜点', dessertSubRings: '泡芙圈',
+                    dessertSubCookies: '饼干', dessertSubCakes: '蛋糕和点心',
+                    dessertSubOther: '其他甜点', addToCart: '加入购物车', soldOut: '售罄',
+                    contactsTitle: '联系方式', mapTitle: '我们在哪里', phoneLabel: '订餐电话:',
+                    hoursLabel: '营业时间:', hours: '每天上午8:00至晚上10:00',
+                    telegramLabel: 'Telegram频道:', telegramLink: '@cafeTeplo',
+                    telegramDescription: '关注促销和新闻',
+                    copyright: '© 2025 咖啡厅 "温暖"。保留所有权利。',
+                    loveNote: '热爱咖啡和我们的客人 ❤️', checkoutTitle: '结账', total: '总计:',
+                    fullName: '姓名', phone: '电话', phoneHint: '输入10位数字，不要+7',
+                    email: '邮箱', paymentMethod: '支付方式', cash: '💵 现金', card: '💳 银行卡',
+                    comments: '订单备注', confirmOrder: '确认订单',
+                    successTitle: '✅ 订单成功提交！',
+                    successMessage1: '我们将在15分钟内联系您确认订单。',
+                    successMessage2: '感谢您的订单！❤️', understood: '明白了',
+                    searchResults: '搜索结果:', clearSearch: '清除搜索',
+                    noSearchResults: '未找到搜索结果',
+                    searchSuggestions: '尝试更改搜索词或浏览其他类别',
+                    searchingFor: '正在搜索:'
+                };
+                
+                const productTranslations = {
+                    "Лунго": "长萃咖啡", "Эспрессо": "浓缩咖啡",
+                    "Американо 200 мл": "美式咖啡 200毫升", "Американо 300 мл": "美式咖啡 300毫升",
+                    "Капучино 300 мл": "卡布奇诺 300毫升", "Капучино 200 мл": "卡布奇诺 200毫升",
+                    "Латте 300 мл": "拿铁 300毫升", "Латте 200 мл": "拿铁 200毫升",
+                    "Моккачино": "摩卡奇诺", "Флет уайт": "馥芮白", "Раф кокосовый": "椰子拉夫咖啡",
+                    "Раф ванильный": "香草拉夫咖啡", "Раф мятный": "薄荷拉夫咖啡",
+                    "Раф ореховый": "坚果拉夫咖啡", "Чай-латте с пряностями": "香料茶拿铁",
+                    "Малина-имбирь": "覆盆子姜茶", "Имбирный": "姜茶",
+                    "Облепиха-апельсин": "沙棘橙茶", "Шишковый": "松果茶",
+                    "Брусничный пунш": "越橘潘趣酒", "Матча с медом и манго": "抹茶蜂蜜芒果",
+                    "Черный чай 200 мл": "红茶 200毫升", "Черный чай 300 мл": "红茶 300毫升",
+                    "Зеленый чай 300 мл": "绿茶 300毫升", "Зеленый чай 200 мл": "绿茶 200毫升",
+                    "Апельсиновый мокаччино": "橙子摩卡奇诺", "Имбирно-пряничный латте": "姜饼拿铁",
+                    "Раф банан-соленая карамель": "香蕉咸焦糖拉夫", "Медовый раф": "蜂蜜拉夫",
+                    "Кедровый латте": "松子拿铁", "Бамбл": "气泡饮", "Глясе": "冰激凌咖啡",
+                    "Айс-латте": "冰拿铁", "Айс-матча": "冰抹茶",
+                    "Айс-какао с вишней": "冰可可樱桃", "Лимонад": "柠檬水",
+                    "Горячий шоколад": "热巧克力", "Какао": "可可", "Банановый какао": "香蕉可可",
+                    "Матча-латте": "抹茶拿铁", "Круассан шоколадный": "巧克力牛角包",
+                    "Круассан манго": "芒果牛角包", "Круассан сливочный": "奶油牛角包",
+                    "Круассан черничный": "蓝莓牛角包", "Круассан фисташковый": "开心果牛角包",
+                    "Круассан дубайский": "迪拜牛角包", "Круассан клубника со сливками": "草莓奶油牛角包",
+                    "Круассан сникер스": "士力架牛角包", "Круассан лимонный": "柠檬牛角包",
+                    "Сытный круассан": "饱腹牛角包", "Сытный ролл": "饱腹卷",
+                    "Кольцо заварное": "泡芙圈", "Кольцо заварное абрикосовый крем": "杏子奶油泡芙圈",
+                    "Кольцо заварное персиковый крем": "桃子奶油泡芙圈",
+                    "Кольцо заварное малиновый крем": "覆盆子奶油泡芙圈",
+                    "Печенье Кукис малина": "覆盆子饼干", "Печенье Кукис ка라мель": "焦糖饼干",
+                    "Печенье Кукис шоколад": "巧克力饼干", "Печенье Кукис мокко": "摩卡饼干",
+                    "Печенье Кукис малиновое маршмеллоу": "覆盆子棉花糖饼干",
+                    "Вупи-Пай": "胡派派", "Медовик": "蜂蜜蛋糕", "Заварной торт": "泡芙蛋糕",
+                    "Бакский чизкейк": "巴斯克芝士蛋糕", "Торт Прага": "布拉格蛋糕",
+                    "Пирожное картошка": "土豆蛋糕", "Мотти": "麻糬", "Карамельная девочка": "焦糖女孩",
+                    "Молочная девочка": "牛奶女孩", "Апельсиново-маковый кекс": "橙子罂粟籽马芬",
+                    "Канеле": "可露丽", "Сироп/мед": "糖浆/蜂蜜",
+                    "Альтернативное молоко": "替代牛奶", "Маршмеллоу": "棉花糖"
+                };
+                
+                return {...base, ...productTranslations};
+            }
+            
+            init() {
+                this.loadMenuItems();
+                this.loadCart();
+                this.renderMenu();
+                this.updateCartCount();
+                this.updateLanguageCircleButton();
+                this.setupEventListeners();
+                this.updateActiveLanguageOption();
+            }
+            
+            loadMenuItems() {
+                this.menuItems = [
+                    // Классика
+                    {id: 1, name: "Лунго", category: "classic", price: 170, available: true, volume: "100 мл"},
+                    {id: 2, name: "Эспрессо", category: "classic", price: 160, available: true, volume: "300 мл"},
+                    {id: 3, name: "Американо 200 мл", category: "classic", price: 160, available: true, volume: "200 мл"},
+                    {id: 301, name: "Американо 300 мл", category: "classic", price: 260, available: true, volume: "300 мл"},
+                    {id: 4, name: "Капучино 300 мл", category: "classic", price: 260, available: true, volume: "300 мл"},
+                    {id: 401, name: "Капучино 200 мл", category: "classic", price: 210, available: true, volume: "200 мл"},
+                    {id: 5, name: "Латте 300 мл", category: "classic", price: 260, available: true, volume: "300 мл"},
+                    {id: 501, name: "Латте 200 мл", category: "classic", price: 210, available: true, volume: "200 мл"},
+                    {id: 6, name: "Моккачино", category: "classic", price: 330, available: true, volume: "300 мл"},
+                    {id: 7, name: "Флет уайт", category: "classic", price: 250, available: true, volume: "200 мл"},
+                    {id: 8, name: "Раф кокосовый", category: "classic", price: 330, available: true},
+                    {id: 9, name: "Раф ванильный", category: "classic", price: 330, available: true},
+                    {id: 10, name: "Раф мятный", category: "classic", price: 330, available: true},
+                    {id: 11, name: "Раф ореховый", category: "classic", price: 330, available: true},
+                    // Авторский чай
+                    {id: 12, name: "Чай-латте с пряностями", category: "author_tea", price: 230, available: true, volume: "300 мл"},
+                    {id: 13, name: "Малина-имбирь", category: "author_tea", price: 230, available: true},
+                    {id: 14, name: "Имбирный", category: "author_tea", price: 230, available: true},
+                    {id: 15, name: "Облепиха-апельсин", category: "author_tea", price: 230, available: true},
+                    {id: 16, name: "Шишковый", category: "author_tea", price: 230, available: true},
+                    {id: 17, name: "Брусничный пунш", category: "author_tea", price: 230, available: true},
+                    {id: 18, name: "Матча с медом и манго", category: "author_tea", price: 250, available: true},
+                    {id: 19, name: "Черный чай 200 мл", category: "author_tea", price: 120, available: true, volume: "200 мл"},
+                    {id: 1901, name: "Черный чай 300 мл", category: "author_tea", price: 180, available: true, volume: "300 мл"},
+                    {id: 20, name: "Зеленый чай 300 мл", category: "author_tea", price: 180, available: true, volume: "300 мл"},
+                    {id: 2001, name: "Зеленый чай 200 мл", category: "author_tea", price: 120, available: true, volume: "200 мл"},
+                    // Авторский кофе
+                    {id: 21, name: "Апельсиновый мокаччино", category: "author_coffee", price: 330, available: true, volume: "300 мл", isHot: true},
+                    {id: 22, name: "Имбирно-пряничный латте", category: "author_coffee", price: 290, available: true, volume: "300 мл", isHot: true},
+                    {id: 23, name: "Раф банан-соленая карамель", category: "author_coffee", price: 340, available: true, volume: "300 мл", isHot: true},
+                    {id: 24, name: "Медовый раф", category: "author_coffee", price: 340, available: true, volume: "300 мл"},
+                    {id: 25, name: "Кедровый латте", category: "author_coffee", price: 340, available: true, volume: "300 мл"},
+                    // Холодные напитки
+                    {id: 26, name: "Бамбл", category: "cold", price: 300, available: true, volume: "400 мл"},
+                    {id: 27, name: "Глясе", category: "cold", price: 250, available: true, volume: "200 мл"},
+                    {id: 28, name: "Айс-латте", category: "cold", price: 300, available: true, volume: "400 мл"},
+                    {id: 29, name: "Айс-матча", category: "cold", price: 300, available: true, volume: "400 мл"},
+                    {id: 30, name: "Айс-какао с вишней", category: "cold", price: 300, available: true, volume: "300 мл"},
+                    {id: 31, name: "Лимонад", category: "cold", price: 300, available: true, volume: "500 мл"},
+                    // Не кофе
+                    {id: 32, name: "Горячий шоколад", category: "non_coffee", price: 240, available: true},
+                    {id: 33, name: "Какао", category: "non_coffee", price: 240, available: true},
+                    {id: 34, name: "Банановый какао", category: "non_coffee", price: 250, available: true},
+                    {id: 35, name: "Матча-латте", category: "non_coffee", price: 300, available: true},
+                    // Выпечка
+                    {id: 40, name: "Круассан шоколадный", category: "pastries", price: 190, available: true, weight: "90 г"},
+                    {id: 41, name: "Круассан манго", category: "pastries", price: 190, available: true, weight: "90 г"},
+                    {id: 42, name: "Круассан сливочный", category: "pastries", price: 180, available: true, weight: "90 г"},
+                    {id: 43, name: "Круассан черничный", category: "pastries", price: 190, available: true, weight: "90 г"},
+                    {id: 44, name: "Круассан фисташковый", category: "pastries", price: 210, available: true, weight: "90 г"},
+                    {id: 45, name: "Круассан дубайский", category: "pastries", price: 220, available: true, weight: "90 г"},
+                    {id: 46, name: "Круассан клубника со сливками", category: "pastries", price: 200, available: true, weight: "90 г"},
+                    {id: 47, name: "Круассан сникерс", category: "pastries", price: 210, available: true, weight: "90 г"},
+                    {id: 48, name: "Круассан лимонный", category: "pastries", price: 180, available: true, weight: "90 г"},
+                    {id: 49, name: "Сытный круассан", category: "pastries", price: 230, available: true, weight: "120 г"},
+                    {id: 50, name: "Сытный ролл", category: "pastries", price: 220, available: true, weight: "150 г"},
+                    // Десерты - кольца
+                    {id: 51, name: "Кольцо заварное", category: "desserts", dessertSubcategory: "rings", price: 150, available: true, weight: "80 г"},
+                    {id: 59, name: "Кольцо заварное абрикосовый крем", category: "desserts", dessertSubcategory: "rings", price: 160, available: true, weight: "80 г"},
+                    {id: 60, name: "Кольцо заварное персиковый крем", category: "desserts", dessertSubcategory: "rings", price: 160, available: true, weight: "80 г"},
+                    {id: 61, name: "Кольцо заварное малиновый крем", category: "desserts", dessertSubcategory: "rings", price: 160, available: true, weight: "80 г"},
+                    // Десерты - печенье
+                    {id: 62, name: "Печенье Кукис малина", category: "desserts", dessertSubcategory: "cookies", price: 90, available: true, weight: "50 г"},
+                    {id: 63, name: "Печенье Кукис карамель", category: "desserts", dessertSubcategory: "cookies", price: 90, available: true, weight: "50 г"},
+                    {id: 64, name: "Печенье Кукис шоколад", category: "desserts", dessertSubcategory: "cookies", price: 90, available: true, weight: "50 г"},
+                    {id: 65, name: "Печенье Кукис мокко", category: "desserts", dessertSubcategory: "cookies", price: 100, available: true, weight: "50 г"},
+                    {id: 66, name: "Печенье Кукис малиновое маршмеллоу", category: "desserts", dessertSubcategory: "cookies", price: 110, available: true, weight: "50 г"},
+                    // Десерты - торты
+                    {id: 52, name: "Вупи-Пай", category: "desserts", dessertSubcategory: "cakes", price: 180, available: true, weight: "100 г"},
+                    {id: 53, name: "Медовик", category: "desserts", dessertSubcategory: "cakes", price: 200, available: true, weight: "120 г"},
+                    {id: 55, name: "Заварной торт", category: "desserts", dessertSubcategory: "cakes", price: 220, available: true, weight: "150 г"},
+                    {id: 56, name: "Бакский чизкейк", category: "desserts", dessertSubcategory: "cakes", price: 240, available: true, weight: "130 г"},
+                    {id: 57, name: "Торт Прага", category: "desserts", dessertSubcategory: "cakes", price: 230, available: true, weight: "120 г"},
+                    {id: 58, name: "Пирожное картошка", category: "desserts", dessertSubcategory: "cakes", price: 120, available: true, weight: "70 г"},
+                    // Десерты - другие
+                    {id: 54, name: "Мотти", category: "desserts", dessertSubcategory: "other", price: 160, available: true, weight: "60 г"},
+                    {id: 67, name: "Карамельная девочка", category: "desserts", dessertSubcategory: "other", price: 140, available: true, weight: "80 г"},
+                    {id: 68, name: "Молочная девочка", category: "desserts", dessertSubcategory: "other", price: 140, available: true, weight: "80 г"},
+                    {id: 69, name: "Апельсиново-маковый кекс", category: "desserts", dessertSubcategory: "other", price: 130, available: true, weight: "100 г"},
+                    {id: 70, name: "Канеле", category: "desserts", dessertSubcategory: "other", price: 150, available: true, weight: "60 г"},
+                    // Дополнительно
+                    {id: 36, name: "Сироп/мед", category: "additions", price: 30, available: true},
+                    {id: 37, name: "Альтернативное молоко", category: "additions", price: 70, available: true},
+                    {id: 38, name: "Маршмеллоу", category: "additions", price: 30, available: true}
+                ];
+            }
+            
+            setupEventListeners() {
+                document.getElementById('new-checkout-form').addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.processNewOrder();
+                });
+                
+                document.getElementById('new-phone').addEventListener('input', (e) => {
+                    this.formatNewPhone(e.target);
+                });
+                
+                // Поиск товаров
+                const searchInput = document.getElementById('menu-search');
+                searchInput.addEventListener('input', (e) => {
+                    this.searchProducts(e.target.value);
+                });
+                
+                searchInput.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.clearSearch();
+                    }
+                });
+                
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const targetId = anchor.getAttribute('href');
+                        if (targetId === '#') return;
+                        this.smoothScroll(targetId);
+                    });
+                });
+                
+                document.querySelector('.logo-img').addEventListener('click', (e) => {
+                    e.preventDefault();
+                    this.smoothScroll('.hero');
+                });
+                
+                document.getElementById('language-modal').addEventListener('click', (e) => {
+                    if (e.target === e.currentTarget) {
+                        this.closeLanguageModal();
+                    }
+                });
+            }
+            
+            // Language Functions
+            openLanguageModal() {
+                document.getElementById('language-modal').style.display = 'flex';
+                this.updateActiveLanguageOption();
+            }
+            
+            closeLanguageModal() {
+                document.getElementById('language-modal').style.display = 'none';
+            }
+            
+            updateActiveLanguageOption() {
+                document.querySelectorAll('.language-option').forEach(option => {
+                    option.classList.remove('active');
+                });
+                
+                const currentOption = document.querySelector(`.language-option[onclick*="'${this.currentLanguage}'"]`);
+                if (currentOption) {
+                    currentOption.classList.add('active');
+                }
+                
+                const languageNames = {'ru': 'Русский', 'en': 'English', 'ko': '한국어', 'zh': '中文'};
+                document.getElementById('current-language-text').textContent = languageNames[this.currentLanguage];
+            }
+            
+            updateLanguageCircleButton() {
+                const flags = {'ru': '🇷🇺', 'en': '🇺🇸', 'ko': '🇰🇷', 'zh': '🇨🇳'};
+                const codes = {'ru': 'RU', 'en': 'EN', 'ko': 'KO', 'zh': 'CN'};
+                
+                document.getElementById('current-flag').textContent = flags[this.currentLanguage];
+                document.getElementById('current-code').textContent = codes[this.currentLanguage];
+            }
+            
+            selectLanguage(lang) {
+                this.currentLanguage = lang;
+                this.updateActiveLanguageOption();
+                this.translatePage();
+                this.renderMenu();
+                this.updateLanguageCircleButton();
+                
+                const langNames = {'ru': 'Русский', 'en': 'English', 'ko': '한국어', 'zh': '中文'};
+                const messages = {
+                    'ru': `Язык изменен на ${langNames[lang]}`,
+                    'en': `Language changed to ${langNames[lang]}`,
+                    'ko': `언어가 ${langNames[lang]}(으)로 변경되었습니다`,
+                    'zh': `语言已更改为${langNames[lang]}`
+                };
+                this.showNotification(messages[this.currentLanguage], 'success');
+                
+                setTimeout(() => this.closeLanguageModal(), 800);
+            }
+            
+            translatePage() {
+                document.documentElement.lang = this.currentLanguage;
+                
+                document.querySelectorAll('[data-translate]').forEach(element => {
+                    const key = element.getAttribute('data-translate');
+                    if (this.translations[this.currentLanguage] && this.translations[this.currentLanguage][key]) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            if (element.hasAttribute('placeholder')) {
+                                const placeholderKey = `data-placeholder-${this.currentLanguage}`;
+                                if (element.hasAttribute(placeholderKey)) {
+                                    element.placeholder = element.getAttribute(placeholderKey);
+                                }
+                            }
+                        } else {
+                            element.textContent = this.translations[this.currentLanguage][key];
+                        }
+                    }
+                });
+                
+                const categoryKeys = ['all', 'classic', 'authorTea', 'authorCoffee', 'cold', 'nonCoffee', 'pastries', 'desserts', 'additions'];
+                document.querySelectorAll('.category-btn').forEach(button => {
+                    const text = button.textContent.trim();
+                    for (const key in this.translations[this.currentLanguage]) {
+                        if (this.translations[this.currentLanguage][key] === text && categoryKeys.includes(key)) {
+                            button.textContent = this.translations[this.currentLanguage][key];
+                            break;
+                        }
+                    }
+                });
+                
+                const dessertSubKeys = ['dessertSubAll', 'dessertSubRings', 'dessertSubCookies', 'dessertSubCakes', 'dessertSubOther'];
+                document.querySelectorAll('.dessert-sub-btn').forEach(button => {
+                    const text = button.textContent.trim();
+                    for (const key in this.translations[this.currentLanguage]) {
+                        if (this.translations[this.currentLanguage][key] === text && dessertSubKeys.includes(key)) {
+                            button.textContent = this.translations[this.currentLanguage][key];
+                            break;
+                        }
+                    }
+                });
+                
+                // Обновляем placeholder поиска
+                const searchInput = document.getElementById('menu-search');
+                const placeholderKey = `data-placeholder-${this.currentLanguage}`;
+                if (searchInput && searchInput.hasAttribute(placeholderKey)) {
+                    searchInput.placeholder = searchInput.getAttribute(placeholderKey);
+                }
+            }
+            
+            getTranslatedItemName(itemName) {
+                return this.translations[this.currentLanguage] && this.translations[this.currentLanguage][itemName] 
+                    ? this.translations[this.currentLanguage][itemName] 
+                    : itemName;
+            }
+            
+            // Mobile Menu Functions
+            toggleMobileMenu() {
+                const menu = document.getElementById('mobile-menu');
+                const overlay = document.getElementById('menu-overlay');
+                const hamburger = document.querySelector('.hamburger-menu');
+                
+                menu.classList.toggle('active');
+                overlay.classList.toggle('active');
+                hamburger.classList.toggle('active');
+                document.body.style.overflow = menu.classList.contains('active') ? 'hidden' : '';
+            }
+            
+            closeMobileMenu() {
+                const menu = document.getElementById('mobile-menu');
+                const overlay = document.getElementById('menu-overlay');
+                const hamburger = document.querySelector('.hamburger-menu');
+                
+                menu.classList.remove('active');
+                overlay.classList.remove('active');
+                hamburger.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+            
+            closeMobileMenuAndScroll(targetId) {
+                this.closeMobileMenu();
+                setTimeout(() => this.smoothScroll(targetId), 300);
+            }
+            
+            smoothScroll(targetId) {
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            }
+            
+            // Cart Functions
+            saveCart() {
+                localStorage.setItem('coffeeShopCart', JSON.stringify(this.cart));
+            }
+            
+            loadCart() {
+                const savedCart = localStorage.getItem('coffeeShopCart');
+                if (savedCart) {
+                    this.cart = JSON.parse(savedCart);
+                }
+            }
+            
+            updateCartCount() {
+                const count = this.cart.reduce((total, item) => total + item.quantity, 0);
+                this.updateHeaderCartCount();
+            }
+            
+            updateHeaderCartCount() {
+                const count = this.cart.reduce((total, item) => total + item.quantity, 0);
+                const headerCartCount = document.getElementById('header-cart-count');
+                if (headerCartCount) {
+                    headerCartCount.textContent = count;
+                }
+            }
+            
+            addToCart(itemId) {
+                const item = this.menuItems.find(i => i.id === itemId);
+                
+                if (!item || !item.available) {
+                    this.showNotification(this.getTranslationMessage('itemUnavailable'), 'error');
+                    return;
+                }
+                
+                const existingItem = this.cart.find(i => i.id === itemId);
+                
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    this.cart.push({...item, quantity: 1});
+                }
+                
+                this.updateCartCount();
+                this.saveCart();
+                
+                const itemName = this.getTranslatedItemName(item.name);
+                this.showNotification(`${itemName} ${this.getTranslationMessage('addedToCart')}`);
+            }
+            
+            updateCartItemQuantity(itemId, change) {
+                const item = this.cart.find(i => i.id === itemId);
+                
+                if (item) {
+                    item.quantity += change;
+                    
+                    if (item.quantity <= 0) {
+                        this.removeFromCart(itemId);
+                    } else {
+                        this.updateCartCount();
+                        this.saveCart();
+                        this.renderCheckoutCart();
+                    }
+                }
+            }
+            
+            removeFromCart(itemId) {
+                const item = this.cart.find(i => i.id === itemId);
+                this.cart = this.cart.filter(item => item.id !== itemId);
+                this.updateCartCount();
+                this.saveCart();
+                this.renderCheckoutCart();
+                
+                if (this.cart.length === 0) {
+                    this.closeNewCheckout();
+                    this.showNotification(this.getTranslationMessage('cartEmptyClosed'), 'info');
+                } else {
+                    const itemName = this.getTranslatedItemName(item.name);
+                    this.showNotification(`${itemName} ${this.getTranslationMessage('removedFromCart')}`);
+                }
+            }
+            
+            // Search Functions
+            searchProducts(query) {
+                this.searchQuery = query.trim().toLowerCase();
+                
+                const clearSearchBtn = document.getElementById('clear-search');
+                const searchResultsInfo = document.getElementById('search-results-info');
+                
+                if (this.searchQuery.length > 0) {
+                    this.searchMode = true;
+                    clearSearchBtn.style.display = 'block';
+                    searchResultsInfo.style.display = 'block';
+                    
+                    // Если строка поиска содержит только пробелы или слишком короткая
+                    if (this.searchQuery.length < 2) {
+                        this.renderSearchNoResults('Введите минимум 2 символа для поиска');
+                        return;
+                    }
+                    
+                    this.renderSearchResults();
+                } else {
+                    this.clearSearch();
+                }
+            }
+            
+            renderSearchResults() {
+                const searchTerms = this.searchQuery.split(/\s+/).filter(term => term.length > 1);
+                
+                if (searchTerms.length === 0) {
+                    this.renderSearchNoResults('Введите минимум 2 символа для поиска');
+                    return;
+                }
+                
+                // Ищем товары по всем языкам
+                const searchResults = this.menuItems.filter(item => {
+                    // Проверяем на русском языке
+                    const russianName = this.translations['ru'][item.name] || item.name;
+                    if (this.searchInText(russianName, searchTerms)) return true;
+                    
+                    // Проверяем на английском
+                    const englishName = this.translations['en'][item.name] || item.name;
+                    if (this.searchInText(englishName, searchTerms)) return true;
+                    
+                    // Проверяем на корейском
+                    const koreanName = this.translations['ko'][item.name] || item.name;
+                    if (this.searchInText(koreanName, searchTerms)) return true;
+                    
+                    // Проверяем на китайском
+                    const chineseName = this.translations['zh'][item.name] || item.name;
+                    if (this.searchInText(chineseName, searchTerms)) return true;
+                    
+                    // Проверяем оригинальное название
+                    if (this.searchInText(item.name, searchTerms)) return true;
+                    
+                    // Проверяем категорию
+                    const categoryTranslations = {
+                        'classic': ['классика', 'classic', '클래식', '经典'],
+                        'author_tea': ['авторский чай', 'author tea', '오리지널 차', '特色茶'],
+                        'author_coffee': ['авторский кофе', 'author coffee', '오리지널 커피', '特色咖啡'],
+                        'cold': ['холодные напитки', 'cold drinks', '차가운 음료', '冷饮'],
+                        'non_coffee': ['не кофе', 'non coffee', '커피 아님', '非咖啡'],
+                        'pastries': ['выпечка', 'pastries', '베이커리', '糕点'],
+                        'desserts': ['десерты', 'desserts', '디저트', '甜点'],
+                        'additions': ['дополнительно', 'additions', '추가', '附加']
+                    };
+                    
+                    if (categoryTranslations[item.category]) {
+                        for (const translation of categoryTranslations[item.category]) {
+                            if (translation.toLowerCase().includes(this.searchQuery)) return true;
+                        }
+                    }
+                    
+                    return false;
+                });
+                
+                this.renderSearchResultsList(searchResults);
+            }
+            
+            searchInText(text, searchTerms) {
+                const textLower = text.toLowerCase();
+                return searchTerms.some(term => textLower.includes(term));
+            }
+            
+            renderSearchResultsList(results) {
+                const menuGrid = document.getElementById('menu-grid');
+                const searchResultsInfo = document.getElementById('search-results-info');
+                const searchResultsCount = document.getElementById('search-results-count');
+                
+                searchResultsCount.textContent = results.length;
+                
+                if (results.length === 0) {
+                    this.renderSearchNoResults(this.translations[this.currentLanguage]['noSearchResults']);
+                    return;
+                }
+                
+                menuGrid.innerHTML = '';
+                
+                results.forEach(item => {
+                    menuGrid.appendChild(this.createMenuItem(item));
+                });
+                
+                // Показываем информацию о результатах поиска
+                searchResultsInfo.style.display = 'block';
+                const searchingTexts = {
+                    'ru': `Ищем: "${this.searchQuery}"`,
+                    'en': `Searching for: "${this.searchQuery}"`,
+                    'ko': `검색어: "${this.searchQuery}"`,
+                    'zh': `搜索: "${this.searchQuery}"`
+                };
+                
+                // Обновляем текст поиска
+                const searchInfo = document.createElement('div');
+                searchInfo.innerHTML = `
+                    <div style="margin-bottom: 10px; color: #8B4513; font-weight: 500;">
+                        ${searchingTexts[this.currentLanguage]}
+                    </div>
+                `;
+                
+                const existingSearchInfo = searchResultsInfo.querySelector('.search-query-info');
+                if (existingSearchInfo) {
+                    existingSearchInfo.remove();
+                }
+                
+                searchInfo.className = 'search-query-info';
+                searchResultsInfo.insertBefore(searchInfo, searchResultsInfo.firstChild);
+            }
+            
+            renderSearchNoResults(message) {
+                const menuGrid = document.getElementById('menu-grid');
+                const searchResultsInfo = document.getElementById('search-results-info');
+                const searchResultsCount = document.getElementById('search-results-count');
+                
+                searchResultsCount.textContent = '0';
+                
+                menuGrid.innerHTML = `
+                    <div class="no-results-message">
+                        <h3>🔍 ${this.translations[this.currentLanguage]['noSearchResults']}</h3>
+                        <p>${message}</p>
+                        <p style="margin-top: 1rem; color: #666;">${this.translations[this.currentLanguage]['searchSuggestions']}</p>
+                        <div style="margin-top: 1.5rem;">
+                            <button onclick="clearSearch()" style="background: #8B4513; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 25px; cursor: pointer; font-weight: 500;">
+                                ${this.translations[this.currentLanguage]['clearSearch']}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                searchResultsInfo.style.display = 'block';
+            }
+            
+            clearSearch() {
+                this.searchQuery = '';
+                this.searchMode = false;
+                
+                const searchInput = document.getElementById('menu-search');
+                const clearSearchBtn = document.getElementById('clear-search');
+                const searchResultsInfo = document.getElementById('search-results-info');
+                
+                if (searchInput) searchInput.value = '';
+                if (clearSearchBtn) clearSearchBtn.style.display = 'none';
+                if (searchResultsInfo) searchResultsInfo.style.display = 'none';
+                
+                this.renderMenu();
+            }
+            
+            // Menu Functions
+            renderMenu() {
+                const menuGrid = document.getElementById('menu-grid');
+                if (!menuGrid) return;
+                
+                menuGrid.innerHTML = '';
+                
+                if (this.searchMode && this.searchQuery) {
+                    this.searchProducts(this.searchQuery);
+                    return;
+                }
+                
+                let filteredItems = this.getFilteredItems();
+                
+                if (filteredItems.length === 0) {
+                    menuGrid.innerHTML = this.getNoItemsHTML();
+                    return;
+                }
+                
+                filteredItems.forEach(item => {
+                    menuGrid.appendChild(this.createMenuItem(item));
+                });
+            }
+            
+            getFilteredItems() {
+                if (this.currentCategory === 'all') {
+                    return this.menuItems;
+                }
+                
+                let filtered = this.menuItems.filter(item => item.category === this.currentCategory);
+                
+                if (this.currentCategory === 'desserts' && this.currentDessertSubcategory !== 'all') {
+                    filtered = filtered.filter(item => item.dessertSubcategory === this.currentDessertSubcategory);
+                }
+                
+                return filtered;
+            }
+            
+            getNoItemsHTML() {
+                const titles = {
+                    'ru': 'Товары временно отсутствуют',
+                    'en': 'Items temporarily unavailable',
+                    'ko': '일시적으로 품절된 상품',
+                    'zh': '商品暂时缺货'
+                };
+                
+                const texts = {
+                    'ru': 'Пожалуйста, зайдите позже или выберите другую категорию',
+                    'en': 'Please come back later or select another category',
+                    'ko': '나중에 다시 확인하거나 다른 카테고리를 선택해 주세요',
+                    'zh': '请稍后再来或选择其他类别'
+                };
+                
+                return `
+                    <div style="text-align: center; grid-column: 1/-1; padding: 3rem;">
+                        <h3 style="color: #666; margin-bottom: 1rem;">${titles[this.currentLanguage]}</h3>
+                        <p style="color: #999;">${texts[this.currentLanguage]}</p>
+                    </div>
+                `;
+            }
+            
+            createMenuItem(item) {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.onclick = () => this.openProductModal(item);
+                
+                let badges = this.createBadges(item);
+                const itemName = this.getTranslatedItemName(item.name);
+                const addToCartText = this.translations[this.currentLanguage]['addToCart'];
+                const soldOutText = this.translations[this.currentLanguage]['soldOut'];
+                
+                // Подсветка результатов поиска
+                let displayName = itemName;
+                if (this.searchMode && this.searchQuery && this.searchQuery.length >= 2) {
+                    displayName = this.highlightSearchTerms(itemName, this.searchQuery);
+                }
+                
+                menuItem.innerHTML = `
+                    ${badges}
+                    <div class="menu-item-image"><span>${itemName}</span></div>
+                    <h3>${displayName}</h3>
+                    ${this.getAdditionalInfoHTML(item)}
+                    <div class="item-price">${item.price} руб.</div>
+                    <button class="add-to-cart" 
+                            onclick="event.stopPropagation(); app.addToCart(${item.id})"
+                            ${!item.available ? 'disabled' : ''}>
+                        ${!item.available ? soldOutText : addToCartText}
+                    </button>
+                `;
+                
+                return menuItem;
+            }
+            
+            highlightSearchTerms(text, query) {
+                const searchTerms = query.split(/\s+/).filter(term => term.length > 1);
+                if (searchTerms.length === 0) return text;
+                
+                let highlighted = text;
+                const textLower = text.toLowerCase();
+                
+                searchTerms.forEach(term => {
+                    if (term.length < 2) return;
+                    
+                    const regex = new RegExp(`(${term})`, 'gi');
+                    highlighted = highlighted.replace(regex, '<mark style="background: #FFEB3B; padding: 0 2px; border-radius: 2px;">$1</mark>');
+                });
+                
+                return highlighted;
+            }
+            
+            createBadges(item) {
+                let badges = '';
+                
+                if (!item.available) {
+                    const soldOutText = this.translations[this.currentLanguage]['soldOut'];
+                    badges += `<div class="sold-out-badge">${soldOutText}</div>`;
+                }
+                
+                if (item.discount > 0 && item.available) {
+                    badges += `<div class="discount-badge-item">-${item.discount}%</div>`;
+                }
+                
+                if (item.isHot && item.available) {
+                    const hotTexts = {
+                        'ru': 'Хит',
+                        'en': 'Hot',
+                        'ko': '인기',
+                        'zh': '热卖'
+                    };
+                    badges += `<div class="hot-badge">${hotTexts[this.currentLanguage]}</div>`;
+                }
+                
+                return badges;
+            }
+            
+            getAdditionalInfoHTML(item) {
+                if (item.volume) {
+                    return `<div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">${item.volume}</div>`;
+                } else if (item.weight) {
+                    return `<div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">${item.weight}</div>`;
+                }
+                return '';
+            }
+            
+            filterCategory(category) {
+                this.currentCategory = category;
+                
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+                
+                const dessertSubcategories = document.getElementById('dessert-subcategories');
+                if (category === 'desserts') {
+                    if (!this.isDessertSubcategoriesVisible) {
+                        dessertSubcategories.classList.add('visible');
+                        this.isDessertSubcategoriesVisible = true;
+                    }
+                    this.currentDessertSubcategory = 'all';
+                    document.querySelectorAll('.dessert-sub-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    document.querySelector('.dessert-sub-btn[onclick*="all"]').classList.add('active');
+                } else {
+                    dessertSubcategories.classList.remove('visible');
+                    this.isDessertSubcategoriesVisible = false;
+                }
+                
+                this.searchMode = false;
+                this.renderMenu();
+            }
+            
+            filterDessertSubcategory(subcategory) {
+                this.currentDessertSubcategory = subcategory;
+                
+                document.querySelectorAll('.dessert-sub-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                event.target.classList.add('active');
+                
+                this.renderMenu();
+            }
+            
+            // Checkout Functions
+            openNewCheckout() {
+                if (this.cart.length === 0) {
+                    this.showNotification(this.getTranslationMessage('cartEmpty'), 'error');
+                    return;
+                }
+                
+                document.getElementById('new-checkout-form').reset();
+                document.getElementById('new-phone').value = '';
+                document.getElementById('new-telegram').value = '';
+                document.getElementById('telegram-instruction').style.display = 'none';
+                
+                this.renderCheckoutCart();
+                document.getElementById('new-checkout-modal').style.display = 'flex';
+                
+                const commentsTextarea = document.getElementById('new-comments');
+                const placeholderKey = `data-placeholder-${this.currentLanguage}`;
+                if (commentsTextarea.hasAttribute(placeholderKey)) {
+                    commentsTextarea.placeholder = commentsTextarea.getAttribute(placeholderKey);
+                }
+            }
+            
+            renderCheckoutCart() {
+                const cartItemsContainer = document.getElementById('checkout-cart-items');
+                const totalElement = document.getElementById('checkout-total');
+                
+                if (!cartItemsContainer) return;
+                
+                cartItemsContainer.innerHTML = '';
+                
+                if (this.cart.length === 0) {
+                    cartItemsContainer.innerHTML = `<p style="text-align: center; color: #666;">${this.getTranslationMessage('cartEmpty')}</p>`;
+                    totalElement.textContent = `${this.translations[this.currentLanguage]['total']} 0 руб.`;
+                    return;
+                }
+                
+                let total = 0;
+                
+                this.cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const itemName = this.getTranslatedItemName(item.name);
+                    
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'cart-item';
+                    cartItem.innerHTML = `
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${itemName}</div>
+                            <div class="cart-item-price">${item.price} руб. × ${item.quantity} = ${itemTotal} руб.</div>
+                        </div>
+                        <div class="cart-item-quantity">
+                            <button class="cart-quantity-btn" onclick="app.updateCartItemQuantity(${item.id}, -1)" ${item.quantity <= 1 ? 'disabled' : ''}>-</button>
+                            <span class="cart-quantity-display">${item.quantity}</span>
+                            <button class="cart-quantity-btn" onclick="app.updateCartItemQuantity(${item.id}, 1)">+</button>
+                            <button class="cart-remove-btn" onclick="app.removeFromCart(${item.id})">×</button>
+                        </div>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItem);
+                });
+                
+                totalElement.innerHTML = `<span data-translate="total">${this.translations[this.currentLanguage]['total']}</span> ${total} руб.`;
+            }
+            
+            closeNewCheckout() {
+                document.getElementById('new-checkout-modal').style.display = 'none';
+            }
+            
+            closeNewSuccess() {
+                document.getElementById('new-success-modal').style.display = 'none';
+            }
+            
+            formatNewPhone(input) {
+                let value = input.value.replace(/\D/g, '');
+                
+                if (value.length > 0) {
+                    let formatted = '';
+                    if (value.length > 0) formatted = value.substring(0, 3);
+                    if (value.length > 3) formatted += ' ' + value.substring(3, 6);
+                    if (value.length > 6) formatted += '-' + value.substring(6, 8);
+                    if (value.length > 8) formatted += '-' + value.substring(8, 10);
+                    input.value = formatted;
+                }
+            }
+            
+            // Order Processing
+            processNewOrder() {
+                if (this.cart.length === 0) {
+                    this.showNotification(this.getTranslationMessage('cartEmptyCheckout'), 'error');
+                    return;
+                }
+
+                const formData = new FormData(document.getElementById('new-checkout-form'));
+                const paymentMethod = formData.get('payment');
+                
+                if (!paymentMethod) {
+                    this.showNotification(this.getTranslationMessage('selectPayment'));
+                    return;
+                }
+                
+                const phoneInput = document.getElementById('new-phone');
+                let phoneValue = phoneInput.value.replace(/[\s\-]/g, '');
+                
+                if (!phoneValue || phoneValue.length !== 10 || !/^\d+$/.test(phoneValue)) {
+                    this.showNotification(this.getTranslationMessage('invalidPhone'));
+                    phoneInput.focus();
+                    return;
+                }
+                
+                const telegramInput = document.getElementById('new-telegram');
+                const telegramValue = telegramInput.value.trim();
+                
+                if (telegramValue) {
+                    if (!telegramValue.startsWith('@')) {
+                        telegramInput.value = '@' + telegramValue;
+                    }
+                    
+                    const validation = this.validateTelegramUsername(telegramInput.value);
+                    if (!validation.valid) {
+                        this.showNotification(validation.message, 'error');
+                        telegramInput.focus();
+                        return;
+                    }
+                }
+                
+                const formattedPhone = '+7 (' + phoneValue.substring(0, 3) + ') ' + 
+                                     phoneValue.substring(3, 6) + '-' + 
+                                     phoneValue.substring(6, 8) + '-' + 
+                                     phoneValue.substring(8, 10);
+                
+                const orderData = {
+                    orderId: 'T' + Date.now().toString().slice(-6),
+                    fullname: formData.get('fullname'),
+                    phone: formattedPhone,
+                    email: formData.get('email') || '',
+                    telegram: telegramInput.value || '',
+                    payment: paymentMethod,
+                    comments: formData.get('comments'),
+                    order: [...this.cart],
+                    total: this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                    timestamp: new Date().toISOString()
+                };
+                
+                const submitBtn = document.getElementById('new-submit-btn');
+                submitBtn.disabled = true;
+                
+                const sendingTexts = {
+                    'ru': 'Отправка...',
+                    'en': 'Sending...',
+                    'ko': '전송 중...',
+                    'zh': '发送中...'
+                };
+                submitBtn.textContent = sendingTexts[this.currentLanguage];
+                
+                Promise.all([
+                    this.sendNewEmail(orderData),
+                    this.sendTelegramNotification(orderData)
+                ]).then(() => {
+                    this.showNewSuccess(orderData);
+                }).catch(error => {
+                    console.error('Ошибка отправки:', error);
+                    this.showNewSuccess(orderData);
+                }).finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = this.translations[this.currentLanguage]['confirmOrder'];
+                });
+            }
+            
+            // Telegram Functions
+            toggleTelegramInstruction() {
+                const instruction = document.getElementById('telegram-instruction');
+                const isVisible = instruction.style.display === 'block';
+                instruction.style.display = isVisible ? 'none' : 'block';
+                
+                const button = event.target;
+                button.textContent = isVisible ? 'Где найти свой username?' : 'Скрыть инструкцию';
+            }
+            
+            validateTelegramUsername(username) {
+                if (!username) return { valid: true, message: '' };
+                
+                const cleanUsername = username.startsWith('@') ? username.substring(1) : username;
+                const usernameRegex = /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/;
+                
+                if (!usernameRegex.test(cleanUsername)) {
+                    const messages = {
+                        'ru': 'Некорректный Telegram username. Пример: @ivanov (должен начинаться с буквы, 5-32 символа)',
+                        'en': 'Invalid Telegram username. Example: @john (must start with letter, 5-32 characters)',
+                        'ko': '잘못된 Telegram 사용자 이름입니다. 예: @user (문자로 시작, 5-32자)',
+                        'zh': '无效的Telegram用户名。示例：@user（必须以字母开头，5-32个字符）'
+                    };
+                    
+                    return {
+                        valid: false,
+                        message: messages[this.currentLanguage] || messages['ru']
+                    };
+                }
+                
+                return { valid: true, message: '' };
+            }
+            
+            async sendTelegramNotification(orderData) {
+                try {
+                    const now = new Date();
+                    const orderTime = now.toLocaleString('ru-RU');
+                    
+                    let orderItemsText = '';
+                    orderData.order.forEach((item, index) => {
+                        const itemName = this.getTranslatedItemName(item.name);
+                        orderItemsText += `${index + 1}. ${itemName} x${item.quantity} - ${item.price * item.quantity} руб.\n`;
+                    });
+                    
+                    const adminMessage = `
+🛎 *НОВЫЙ ЗАКАЗ В КОФЕЙНЕ "Тепло"*
+
+#️⃣ *Номер заказа:* ${orderData.orderId}
+
+👤 *Клиент:* ${orderData.fullname}
+📞 *Телефон:* ${orderData.phone}
+📧 *Email:* ${orderData.email}
+💬 *Telegram:* ${orderData.telegram || 'не указан'}
+
+🏷️ *Состав заказа:*
+${orderItemsText}
+
+💰 *Сумма:* ${orderData.total} руб.
+💳 *Оплата:* ${orderData.payment === 'cash' ? 'Наличные 💵' : 'Карта 💳'}
+
+📝 *Комментарий:* ${orderData.comments || 'нет'}
+
+⏰ *Время:* ${orderTime}
+📍 *Адрес кофейни:* г. Большой Камень, ул. Центральная, 15
+
+_Заказ получен через сайт_
+                    `;
+                    
+                    const adminResponse = await fetch(`https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: CONFIG.TELEGRAM_CHAT_ID,
+                            text: adminMessage,
+                            parse_mode: 'Markdown',
+                            disable_web_page_preview: true
+                        })
+                    });
+                    
+                    const adminResult = await adminResponse.json();
+                    console.log('📱 Telegram отправлено администратору:', adminResult.ok);
+                    
+                    if (orderData.telegram && orderData.telegram.startsWith('@')) {
+                        try {
+                            const clientMessage = `
+✅ *Заказ принят в кофейне "Тепло"!*
+
+#️⃣ *Номер заказа:* ${orderData.orderId}
+
+👋 Здравствуйте, ${orderData.fullname.split(' ')[0]}! 
+Ваш заказ успешно оформлен.
+
+📋 *Состав:*
+${orderItemsText}
+
+💰 *К оплате:* ${orderData.total} руб.
+💳 *Способ оплаты:* ${orderData.payment === 'cash' ? 'Наличные' : 'Карта'}
+
+⏰ *Мы приготовим ваш заказ в течение 30 минут.*
+📍 *Забрать по адресу:* г. Большой Камень, ул. Центральная, 15
+📞 *Телефон для связи:* +7 (999) 123-45-67
+
+*Спасибо за заказ! Ждем вас! ☕*
+                            `;
+                            
+                            await fetch(`https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({
+                                    chat_id: orderData.telegram.replace('@', ''),
+                                    text: clientMessage,
+                                    parse_mode: 'Markdown'
+                                })
+                            });
+                            
+                            this.showNotification('✅ Заказ принят! Подробности отправлены в ваш Telegram', 'success');
+                            
+                        } catch (clientError) {
+                            console.log('⚠️ Не удалось отправить клиенту в Telegram:', clientError);
+                            this.showNotification('✅ Заказ принят!', 'success');
+                        }
+                    }
+                    
+                    return adminResult.ok;
+                    
+                } catch (error) {
+                    console.error('❌ Ошибка Telegram:', error);
+                    return false;
+                }
+            }
+            
+            sendNewEmail(orderData) {
+                const orderDetails = orderData.order.map(item => {
+                    const itemName = this.getTranslatedItemName(item.name);
+                    return `${itemName} x${item.quantity} - ${item.price * item.quantity} руб.`;
+                }).join('\n');
+                
+                const now = new Date();
+                const orderDate = now.toLocaleDateString('ru-RU') + ' ' + now.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'});
+                
+                const templateParams = {
+                    to_email: orderData.email || 'no-email@example.com',
+                    customer_name: orderData.fullname,
+                    customer_phone: orderData.phone,
+                    customer_email: orderData.email || 'не указан',
+                    order_details: orderDetails,
+                    total_amount: orderData.total + ' руб.',
+                    payment_method: orderData.payment === 'cash' ? 'Наличными' : 'Картой',
+                    order_comments: orderData.comments || 'Не указаны',
+                    order_date: orderDate
+                };
+
+                return emailjs.send('service_jwsivvs', 'template_wavq0lk', templateParams);
+            }
+            
+            showNewSuccess(orderData) {
+                let successHTML = `
+                    <p><strong>${this.translations[this.currentLanguage]['successTitle']?.replace('✅ ', '')}:</strong></p>
+                    <p><strong>Номер заказа:</strong> ${orderData.orderId}</p>
+                `;
+                
+                orderData.order.forEach(item => {
+                    const itemName = this.getTranslatedItemName(item.name);
+                    successHTML += `<p>${itemName} x${item.quantity} - ${item.price * item.quantity} руб.</p>`;
+                });
+                
+                successHTML += `
+                    <p><strong>${this.translations[this.currentLanguage]['total']}:</strong> ${orderData.total} руб.</p>
+                    <p><strong>${this.translations[this.currentLanguage]['fullName']}:</strong> ${orderData.fullname}</p>
+                    <p><strong>${this.translations[this.currentLanguage]['phone']}:</strong> ${orderData.phone}</p>
+                `;
+                
+                if (orderData.email) {
+                    successHTML += `<p><strong>Email:</strong> ${orderData.email}</p>`;
+                }
+                
+                if (orderData.telegram) {
+                    successHTML += `<p><strong>Telegram:</strong> ${orderData.telegram}</p>`;
+                }
+                
+                successHTML += `
+                    <p><strong>${this.translations[this.currentLanguage]['paymentMethod']}:</strong> ${orderData.payment === 'cash' ? this.translations[this.currentLanguage]['cash'] : this.translations[this.currentLanguage]['card']}</p>
+                `;
+                
+                document.getElementById('new-success-details').innerHTML = successHTML;
+                
+                this.cart = [];
+                this.updateCartCount();
+                this.saveCart();
+                
+                this.closeNewCheckout();
+                document.getElementById('new-success-modal').style.display = 'flex';
+            }
+            
+            // Product Modal
+            openProductModal(item) {
+                if (!item.available) {
+                    this.showNotification(this.getTranslationMessage('itemUnavailable'), 'error');
+                    return;
+                }
+                
+                const modal = document.createElement('div');
+                modal.className = 'checkout-modal';
+                modal.style.display = 'flex';
+                
+                let specialBadge = '';
+                if (item.isHot) {
+                    const hotTexts = {
+                        'ru': 'Хит продаж',
+                        'en': 'Best Seller',
+                        'ko': '베스트셀러',
+                        'zh': '热卖商品'
+                    };
+                    specialBadge = `<div style="background: #ff6b6b; color: white; padding: 0.5rem; border-radius: 5px; margin-bottom: 1rem; text-align: center;">🔥 ${hotTexts[this.currentLanguage]}</div>`;
+                }
+                
+                const itemName = this.getTranslatedItemName(item.name);
+                
+                const addToCartBtnTexts = {
+                    'ru': `Добавить в корзину - ${item.price} руб.`,
+                    'en': `Add to Cart - ${item.price} RUB`,
+                    'ko': `장바구니에 추가 - ${item.price} 루블`,
+                    'zh': `加入购物车 - ${item.price} 卢布`
+                };
+                
+                let volumeWeightInfo = '';
+                if (item.volume) {
+                    const labels = {'ru': 'Объем:', 'en': 'Volume:', 'ko': '용량:', 'zh': '容量：'};
+                    volumeWeightInfo = `<p><strong>${labels[this.currentLanguage]}</strong> ${item.volume}</p>`;
+                } else if (item.weight) {
+                    const labels = {'ru': 'Вес:', 'en': 'Weight:', 'ko': '무게:', 'zh': '重量：'};
+                    volumeWeightInfo = `<p><strong>${labels[this.currentLanguage]}</strong> ${item.weight}</p>`;
+                }
+                
+                modal.innerHTML = `
+                    <div class="checkout-modal-content">
+                        <button class="close-checkout" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                        ${specialBadge}
+                        <h2>${itemName}</h2>
+                        <div class="item-price">${item.price} руб.</div>
+                        ${volumeWeightInfo}
+                        <button class="submit-order-btn" onclick="app.addToCart(${item.id}); this.parentElement.parentElement.remove()" style="margin-top: 1rem;">
+                            ${addToCartBtnTexts[this.currentLanguage]}
+                        </button>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.remove();
+                    }
+                });
+            }
+            
+            // Utility Functions
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 100px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#8B4513'};
+                    color: white;
+                    padding: 1rem 2rem;
+                    border-radius: 5px;
+                    z-index: 3000;
+                    animation: slideIn 0.3s ease;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    font-weight: 500;
+                `;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
+            
+            getTranslationMessage(key) {
+                const messages = {
+                    'itemUnavailable': {
+                        'ru': 'Этот товар временно недоступен',
+                        'en': 'This item is temporarily unavailable',
+                        'ko': '이 상품은 일시적으로 구매할 수 없습니다',
+                        'zh': '此商品暂时不可用'
+                    },
+                    'addedToCart': {
+                        'ru': 'добавлен в корзину!',
+                        'en': 'added to cart!',
+                        'ko': '장바구니에 추가되었습니다!',
+                        'zh': '已添加到购物车！'
+                    },
+                    'cartEmpty': {
+                        'ru': 'Корзина пуста!',
+                        'en': 'Cart is empty!',
+                        'ko': '장바구니가 비어 있습니다!',
+                        'zh': '购物车是空的！'
+                    },
+                    'cartEmptyCheckout': {
+                        'ru': 'Корзина пуста! Добавьте товары перед оформлением заказа.',
+                        'en': 'Cart is empty! Add items before checkout.',
+                        'ko': '장바구니가 비어 있습니다! 주문하기 전에 상품을 추가하세요.',
+                        'zh': '购物车是空的！请在结账前添加商品。'
+                    },
+                    'cartEmptyClosed': {
+                        'ru': 'Корзина пуста. Окно заказа закрыто.',
+                        'en': 'Cart is empty. Checkout window closed.',
+                        'ko': '장바구니가 비어 있습니다. 주문 창이 닫혔습니다.',
+                        'zh': '购物车是空的。订单窗口已关闭。'
+                    },
+                    'removedFromCart': {
+                        'ru': 'удален из корзины',
+                        'en': 'removed from cart',
+                        'ko': '장바구니에서 제거되었습니다',
+                        'zh': '已从购物车中移除'
+                    },
+                    'selectPayment': {
+                        'ru': 'Пожалуйста, выберите способ оплаты',
+                        'en': 'Please select payment method',
+                        'ko': '결제 방법을 선택해 주세요',
+                        'zh': '请选择支付方式'
+                    },
+                    'invalidPhone': {
+                        'ru': 'Пожалуйста, введите корректный номер телефона (10 цифр)',
+                        'en': 'Please enter a valid phone number (10 digits)',
+                        'ko': '올바른 전화번호를 입력하세요 (10자리 숫자)',
+                        'zh': '请输入有效的电话号码（10位数字）'
+                    }
+                };
+                
+                return messages[key] ? messages[key][this.currentLanguage] : '';
+            }
+        }
+        
+        // Инициализация приложения
+        const app = new CoffeeShopApp();
+        
+        // Глобальные функции для обработчиков событий в HTML
+        function openLanguageModal() { app.openLanguageModal(); }
+        function closeLanguageModal() { app.closeLanguageModal(); }
+        function selectLanguage(lang) { app.selectLanguage(lang); }
+        function toggleMobileMenu() { app.toggleMobileMenu(); }
+        function closeMobileMenu() { app.closeMobileMenu(); }
+        function closeMobileMenuAndScroll(targetId) { app.closeMobileMenuAndScroll(targetId); }
+        function smoothScroll(targetId) { app.smoothScroll(targetId); }
+        function addToCart(itemId) { app.addToCart(itemId); }
+        function updateCartItemQuantity(itemId, change) { app.updateCartItemQuantity(itemId, change); }
+        function removeFromCart(itemId) { app.removeFromCart(itemId); }
+        function openNewCheckout() { app.openNewCheckout(); }
+        function closeNewCheckout() { app.closeNewCheckout(); }
+        function closeNewSuccess() { app.closeNewSuccess(); }
+        function formatNewPhone(input) { app.formatNewPhone(input); }
+        function toggleTelegramInstruction() { app.toggleTelegramInstruction(); }
+        function filterCategory(category) { app.filterCategory(category); }
+        function filterDessertSubcategory(subcategory) { app.filterDessertSubcategory(subcategory); }
+        function clearSearch() { app.clearSearch(); }
+        function searchProducts(query) { app.searchProducts(query); }
+    </script>
+</body>
+</html>
